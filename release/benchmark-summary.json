@@ -1,0 +1,312 @@
+{
+  "snapshot": "2026-09-17",
+  "status": "frozen research preview; no competitor superiority established",
+  "sources": {
+    "instruction-scale-comparison.json": "aa0e24a3727472762e52cec87275bf5c7335db40068414a12799370574acf358",
+    "mlx-validation.json": "f406c8880c10005802359058814b6ecee89bed5dff1f307a6a94058ec6dbc4d2",
+    "latency-summary.json": "efd2e05fabe53762d3405464941e0df4292afb3521475c94c6218d1e7079a93d",
+    "generalization-instruction-mlx8.json": "96c1cba03e51c0fe8e5c6104ba6bd24b6d13428fb2d1424eaeb07498ba30af85",
+    "reading-instruction-mlx8.json": "fa923bb8d81aa2b77c95601a71d3091d1ac8f5c7a68eb5173f656f3e64d6f80a"
+  },
+  "results": {
+    "instruction-scale-comparison.json": {
+      "suite_sha256": "62ff68a7a37913a6149ca25dac6f53a9616ba5ca547684dceac0cb0564e73ab3",
+      "protocol_sha256": "dad529b413631cae93ffe2082aa61a17e0672415dc8a08c4f32f9356e6c51b8e",
+      "models": [
+        {
+          "report": "reports/generalization-instruction-fp16.json",
+          "report_sha256": "9eeec1463d78a67ab37252a5db84bc43c0cd957ed64508c113f607da4f616c2d",
+          "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+          "dtype": "float16",
+          "correct": 155,
+          "n": 236,
+          "screening_passed": false,
+          "probability_quality": {
+            "n": 236,
+            "nll": 1.8515705104030407,
+            "multiclass_brier_sum": 0.5771575305219528,
+            "top_label_ece_10_equal_width_bins": 0.2540678270792557,
+            "bin_counts": {
+              "0": 0,
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 4,
+              "5": 12,
+              "6": 15,
+              "7": 16,
+              "8": 16,
+              "9": 173
+            }
+          },
+          "median_inference_ms": 231.8715625006007,
+          "by_task": {
+            "email": {
+              "correct": 64,
+              "n": 96
+            },
+            "lights": {
+              "correct": 61,
+              "n": 84
+            },
+            "speech_act": {
+              "correct": 21,
+              "n": 32
+            },
+            "rule_application": {
+              "correct": 9,
+              "n": 24
+            }
+          },
+          "fixed_vs_first": 0,
+          "regressed_vs_first": 0
+        },
+        {
+          "report": "reports/generalization-instruction-4b.json",
+          "report_sha256": "1157c80d80eb0442e60e0f87377d84e304b691f4e32c673a18b448ae4f25f62f",
+          "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+          "dtype": "float16",
+          "correct": 212,
+          "n": 236,
+          "screening_passed": false,
+          "probability_quality": {
+            "n": 236,
+            "nll": 1.7377405754902797,
+            "multiclass_brier_sum": 0.1936641664182843,
+            "top_label_ece_10_equal_width_bins": 0.09587208699371855,
+            "bin_counts": {
+              "0": 0,
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 2,
+              "6": 1,
+              "7": 2,
+              "8": 2,
+              "9": 229
+            }
+          },
+          "median_inference_ms": 829.7660625030403,
+          "by_task": {
+            "email": {
+              "correct": 91,
+              "n": 96
+            },
+            "lights": {
+              "correct": 71,
+              "n": 84
+            },
+            "speech_act": {
+              "correct": 28,
+              "n": 32
+            },
+            "rule_application": {
+              "correct": 22,
+              "n": 24
+            }
+          },
+          "fixed_vs_first": 64,
+          "regressed_vs_first": 7
+        }
+      ],
+      "accepted": false,
+      "limitations": "Existing development suite with correlated bilingual views. Different pretraining/post-training and model chat templates; not a controlled parameter-count ablation. No calibration fitted."
+    },
+    "mlx-validation.json": {
+      "artifact_sha256": "78edeb7e70a040b6072204e2189362865d9e5b2a1720d932ad0f29923794dd9a",
+      "same_top1_on_364_cases": true,
+      "probabilities_bit_identical": false,
+      "reports": [
+        {
+          "path": "reports/generalization-instruction-mlx8.json",
+          "sha256": "96c1cba03e51c0fe8e5c6104ba6bd24b6d13428fb2d1424eaeb07498ba30af85",
+          "max_probability_delta": 0.18544282019138336
+        },
+        {
+          "path": "reports/reading-instruction-mlx8.json",
+          "sha256": "fa923bb8d81aa2b77c95601a71d3091d1ac8f5c7a68eb5173f656f3e64d6f80a",
+          "max_probability_delta": 0.06331706047058105
+        }
+      ]
+    },
+    "latency-summary.json": {
+      "before": {
+        "n": 8,
+        "first_ms": 8007.308165993891,
+        "median_ms": 558.1014370036428,
+        "min_ms": 498.17058400367387,
+        "max_ms": 8007.308165993891
+      },
+      "after-retire": {
+        "n": 8,
+        "first_ms": 4310.968249992584,
+        "median_ms": 540.4562915064162,
+        "min_ms": 509.2567919928115,
+        "max_ms": 4310.968249992584
+      },
+      "optimized": {
+        "n": 8,
+        "first_ms": 13540.065875000437,
+        "median_ms": 630.7205414996133,
+        "min_ms": 532.7788339927793,
+        "max_ms": 13540.065875000437
+      },
+      "mlx8": {
+        "n": 8,
+        "first_ms": 555.310208001174,
+        "median_ms": 532.5732710043667,
+        "min_ms": 485.1760410092538,
+        "max_ms": 683.0080409999937
+      },
+      "mlx8-after-idle": {
+        "n": 8,
+        "first_ms": 656.9668339943746,
+        "median_ms": 466.3413330054027,
+        "min_ms": 463.8042080041487,
+        "max_ms": 656.9668339943746
+      },
+      "idle": {
+        "time": 1789564369.755164,
+        "post_count": 372,
+        "idle_seconds": 84.44534611701965,
+        "intervening_requests": 0
+      },
+      "limitations": "Sequential observations on one machine, small fixed input set, no answer cache. Not a guarantee under arbitrary system load or input length."
+    },
+    "generalization-instruction-mlx8.json": {
+      "backend": "instruction_mlx8",
+      "dtype": "int8-float16",
+      "checkpoint_sha256_or_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "suite_sha256": "62ff68a7a37913a6149ca25dac6f53a9616ba5ca547684dceac0cb0564e73ab3",
+      "n": 236,
+      "correct": 212,
+      "family_count": 59,
+      "screening_passed": false,
+      "accepted": false,
+      "protocol_sha256": "dad529b413631cae93ffe2082aa61a17e0672415dc8a08c4f32f9356e6c51b8e",
+      "project_training": false,
+      "model_repo": "Qwen/Qwen3-4B-Instruct-2507",
+      "artifact_sha256": "78edeb7e70a040b6072204e2189362865d9e5b2a1720d932ad0f29923794dd9a",
+      "groups": {
+        "email/en->en": {
+          "n": 24,
+          "families": 24,
+          "accuracy": 0.9583333333333334
+        },
+        "email/en->zh": {
+          "n": 24,
+          "families": 24,
+          "accuracy": 0.9583333333333334
+        },
+        "email/zh->en": {
+          "n": 24,
+          "families": 24,
+          "accuracy": 0.9583333333333334
+        },
+        "email/zh->zh": {
+          "n": 24,
+          "families": 24,
+          "accuracy": 0.9166666666666666
+        },
+        "lights/en->en": {
+          "n": 21,
+          "families": 21,
+          "accuracy": 0.9523809523809523
+        },
+        "lights/en->zh": {
+          "n": 21,
+          "families": 21,
+          "accuracy": 0.9047619047619048
+        },
+        "lights/zh->en": {
+          "n": 21,
+          "families": 21,
+          "accuracy": 0.7619047619047619
+        },
+        "lights/zh->zh": {
+          "n": 21,
+          "families": 21,
+          "accuracy": 0.7619047619047619
+        },
+        "speech_act/en->en": {
+          "n": 8,
+          "families": 8,
+          "accuracy": 0.875
+        },
+        "speech_act/en->zh": {
+          "n": 8,
+          "families": 8,
+          "accuracy": 0.875
+        },
+        "speech_act/zh->en": {
+          "n": 8,
+          "families": 8,
+          "accuracy": 0.875
+        },
+        "speech_act/zh->zh": {
+          "n": 8,
+          "families": 8,
+          "accuracy": 0.875
+        },
+        "rule_application/en->en": {
+          "n": 6,
+          "families": 6,
+          "accuracy": 1.0
+        },
+        "rule_application/en->zh": {
+          "n": 6,
+          "families": 6,
+          "accuracy": 1.0
+        },
+        "rule_application/zh->en": {
+          "n": 6,
+          "families": 6,
+          "accuracy": 0.8333333333333334
+        },
+        "rule_application/zh->zh": {
+          "n": 6,
+          "families": 6,
+          "accuracy": 0.8333333333333334
+        }
+      }
+    },
+    "reading-instruction-mlx8.json": {
+      "backend": "instruction_mlx8",
+      "dtype": "int8-float16",
+      "checkpoint_sha256_or_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "suite_sha256": "b1d9959e9102f3aea420cc1fef85b82368510237ab14f2eb5b281c3440271109",
+      "n": 128,
+      "correct": 125,
+      "family_count": 32,
+      "screening_passed": true,
+      "accepted": false,
+      "protocol_sha256": "dad529b413631cae93ffe2082aa61a17e0672415dc8a08c4f32f9356e6c51b8e",
+      "project_training": false,
+      "model_repo": "Qwen/Qwen3-4B-Instruct-2507",
+      "artifact_sha256": "78edeb7e70a040b6072204e2189362865d9e5b2a1720d932ad0f29923794dd9a",
+      "groups": {
+        "reading_comprehension/en->en": {
+          "n": 32,
+          "families": 32,
+          "accuracy": 0.9375
+        },
+        "reading_comprehension/en->zh": {
+          "n": 32,
+          "families": 32,
+          "accuracy": 1.0
+        },
+        "reading_comprehension/zh->en": {
+          "n": 32,
+          "families": 32,
+          "accuracy": 0.96875
+        },
+        "reading_comprehension/zh->zh": {
+          "n": 32,
+          "families": 32,
+          "accuracy": 1.0
+        }
+      }
+    }
+  }
+}

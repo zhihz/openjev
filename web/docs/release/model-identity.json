@@ -1,0 +1,19 @@
+{
+  "model_repo": "Qwen/Qwen3-4B-Instruct-2507",
+  "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "quantization": {
+    "bits": 8,
+    "group_size": 64,
+    "dtype": "float16"
+  },
+  "artifact_files": {
+    "model.safetensors": "a41753d620fe22a115ae9662f95a5566dae50612d587dfa708d633521d5dcbd4",
+    "tokenizer_config.json": "400c3ab7c84026ef441e0223425c8724f11057171df2c149a544825d3296afb7",
+    "config.json": "603777e664342cec40b7d9480ed8b0f7a79f0f57bd83cde1fca03824b0121ee3",
+    "tokenizer.json": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+    "generation_config.json": "835fffe355c9438e7a25be099b3fccaa98350b83451f9fd2d99512e74f1ade48",
+    "chat_template.jinja": "64f85b198065d0fba2a81f37e10ed68161ce2c19a754c7100e67e0ca2ee9c326",
+    "model.safetensors.index.json": "4280602bc990ad062cb84fc5027f22567b5f3c7f22c10bf5860482c420c4b5ae"
+  },
+  "artifact_sha256": "78edeb7e70a040b6072204e2189362865d9e5b2a1720d932ad0f29923794dd9a"
+}

@@ -1,0 +1,14 @@
+{
+  "english_default": true,
+  "input_and_results_preserved_on_language_switch": true,
+  "real_inference": true,
+  "readme_language_links": true,
+  "mobile_no_horizontal_overflow": true,
+  "page_errors": [],
+  "unit_tests_passed": 36,
+  "frozen_weights_and_scoring_verified": true,
+  "ui_smoke_observed_two_question_ms_rounded": 4558,
+  "latency_note": "Single UI smoke observation, not a benchmark; historical frozen performance is unchanged.",
+  "clean_machine_install_repeated": false,
+  "uploaded_to_github": false
+}

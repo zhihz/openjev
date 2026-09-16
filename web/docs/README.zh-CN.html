@@ -1,0 +1,322 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open JEV · README.zh-CN</title><style>body{max-width:900px;margin:40px auto;padding:0 24px;font:16px/1.7 system-ui;color:#183c33;background:#f5f7f3}a{color:#27664b}pre{overflow:auto;padding:16px;background:#e6ede5}table{display:block;overflow:auto;border-collapse:collapse}th,td{padding:8px;border:1px solid #bdcdbf}code{font-size:13px}blockquote{border-left:3px solid #6b8872;padding-left:20px}h1{font-size:40px}img{max-width:100%;height:auto}</style><body><h1>Open JEV</h1>
+<p><a href="README.html">English</a> | <strong>简体中文</strong></p>
+<p>输入资料、自然语言问题和候选答案，在本机获取中英双语概率判断。</p>
+<p><strong>Open JEV 是受 <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">TypeSafe 的 Jev</a> 启发的独立开源替代项目，与 TypeSafe 无关联，未经其赞助或背书。不包含 Jev 的专有代码、权重或 RLCD 实现，名称不表示 Jev 官方开源版。</strong></p>
+<blockquote>
+<p>研究预览版。当前后端是冻结的 <strong>Qwen3-4B-Instruct-2507</strong>，不是本项目训练的新基础模型。尚无证据表明性能领先 Jev 或其他竞品。</p>
+</blockquote>
+<h2>界面演示</h2>
+<p><img src="docs/images/demo-zh.png" alt="Open JEV 中文界面：中文资料、两个问题及模型真实推理结果" /></p>
+<p>中文界面与中文示例，截图来自真实本地推理。图中概率与耗时属于本次演示，不作为下方性能基准的新样本。</p>
+<h2>能实现什么</h2>
+<ul>
+<li>输入中文、英文资料，自由定义问题与候选说明；提交新问题无需注册意图或专项训练，但不保证任意任务都能正确判断。</li>
+<li><strong>仅在用户指定候选内</strong>返回选择和归一化概率，不自动添加未知选项或拒答选项。</li>
+<li>支持 Choice、Binary、一份资料下多个问题、可编辑示例及 JSON 导出。</li>
+<li>本地推理，无需付费推理 API。网页默认英文，可切换中文；切换不改写输入或丢弃结果。</li>
+<li>提供模型身份、评分协议、冻结评测记录和已知限制。</li>
+</ul>
+<p>当前每题进行一次前向，读取下一 token 的候选字母分布，不生成解释文字。底座仍是自回归预训练语言模型；目前逐题重复编码资料，尚未实现共享资料计算。</p>
+<h2>如何接入应用</h2>
+<p>Open JEV 把候选范围明确的判断整理成统一接口：</p>
+<p><strong>资料 → 自定义问题与候选答案 → 候选概率 → 应用决定下一步。</strong></p>
+<p>问题在请求时定义。资料可以是一条消息、文档片段、对话，或序列化为文本的应用状态。每道问题拥有独立候选集合；API 返回候选 ID 和分数，应用可以把选中的 ID 映射到工作流分支，无需从生成的解释文字中提取答案。</p>
+<table>
+<thead>
+<tr>
+<th>当前已有功能</th>
+<th>可以怎样使用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自然语言问题与候选说明</td>
+<td>修改判断目标，无需新增固定意图类别或为每道问题重新训练</td>
+</tr>
+<tr>
+<td>同一资料下的多个问题</td>
+<td>在一次 API 请求中询问主题、请求动作及其他属性；当前内部仍逐题执行</td>
+</tr>
+<tr>
+<td>Choice 和 Binary 输出</td>
+<td>比较多个指定选项，或查看二选一中指定正例的概率</td>
+</tr>
+<tr>
+<td>完整候选分布</td>
+<td>同时保留所有候选的分数，而不只获得胜出标签</td>
+</tr>
+<tr>
+<td>中文、英文输入</td>
+<td>尝试同语言与跨语言工作流，分别验证各语言组合的质量</td>
+</tr>
+<tr>
+<td>本地 HTTP API 与 JSON 导出</td>
+<td>接入自己的应用，或保存输出供复核和实验</td>
+</tr>
+<tr>
+<td>模型及协议标识</td>
+<td>追踪结果由哪个模型副本、哪套评分协议产生</td>
+</tr>
+</tbody>
+</table>
+<p>当前输入是文本，不直接读取原始音频、图片、PDF 或实时设备流；这类输入需要上游转写、文本提取或状态序列化。Open JEV 返回判断，本身不会发送消息、操作设备或执行工具。</p>
+<h2>假想使用场景</h2>
+<p><strong>以下是可能的集成方向，不是已经交付的集成，也不是已通过验证的领域基准。</strong> 表中候选由应用提供，只作示例，不是模型内置意图类别；每次请求都可以替换。</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>示例问题与指定候选</th>
+<th>应用可以怎样使用结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>客服工单分流</td>
+<td>“这条消息应由哪个队列处理？” → 账单 / 配送 / 账号访问</td>
+<td>建议分配到对应客服队列</td>
+</tr>
+<tr>
+<td>邮件处理</td>
+<td>“发件人希望下一步做什么？” → 回复问题 / 安排会议 / 确认收到</td>
+<td>整理收件箱或提出后续动作</td>
+</tr>
+<tr>
+<td>产品反馈分析</td>
+<td>“这条反馈主要希望解决什么？” → 修复缺陷 / 增加功能 / 澄清文档</td>
+<td>在产品评审前归类反馈</td>
+</tr>
+<tr>
+<td>会议跟进</td>
+<td>“上线日期是否已经确定？” → 已确定 / 仍在讨论</td>
+<td>辅助填写会议复核清单</td>
+</tr>
+<tr>
+<td>配送偏好</td>
+<td>“这个包裹应该放在哪里？” → 前台 / 门口 / 自提点</td>
+<td>为配送流程建议交付说明</td>
+</tr>
+<tr>
+<td>材料审阅</td>
+<td>“提交的材料中是否包含要求的预算？” → 已包含 / 缺失</td>
+<td>辅助检查材料完整性</td>
+</tr>
+<tr>
+<td>阅读练习</td>
+<td>“哪句话最能概括这段资料？” → 教师提供的三种摘要</td>
+<td>在学习工具中比较备选答案</td>
+</tr>
+<tr>
+<td>社区审核分流</td>
+<td>“这条帖子最适合进入哪个审核队列？” → 普通讨论 / 推广 / 人身攻击</td>
+<td>辅助安排版主复核</td>
+</tr>
+<tr>
+<td>游戏角色对话</td>
+<td>“角色下一步应如何回应？” → 合作 / 协商 / 拒绝</td>
+<td>选择游戏预先编写的对话分支</td>
+</tr>
+<tr>
+<td>Agent 工具路由</td>
+<td>“哪个可用工具适合这个请求？” → 文档搜索 / 计算器 / 日历查询</td>
+<td>向 Agent 控制器建议工具选择</td>
+</tr>
+<tr>
+<td>家居自动化语言输入</td>
+<td>“哪种灯光调整最符合这个请求？” → 调暗 / 调亮 / 关闭</td>
+<td>为独立设备控制器提出动作建议</td>
+</tr>
+<tr>
+<td>故障初步分流</td>
+<td>“这些现象更符合哪个子系统的问题？” → 网络 / 存储 / 应用</td>
+<td>建议先进入哪个排查队列</td>
+</tr>
+<tr>
+<td>知识库维护</td>
+<td>“根据这条公告，哪篇文章需要更新？” → 安装 / 计费 / 故障排查</td>
+<td>将编辑引导至指定文章之一</td>
+</tr>
+<tr>
+<td>工作流分支选择</td>
+<td>“根据资料中提供的规则，下一步是什么？” → 补充信息 / 继续审核 / 关闭请求</td>
+<td>建议已有工作流中的一个分支</td>
+</tr>
+</tbody>
+</table>
+<p>例如，一条客服消息可以同时配三道独立问题：<strong>交给哪个团队处理</strong>、<strong>客户是否要求回复</strong>、<strong>是否提供订单号</strong>。每题分别定义候选并获得概率分布。换成另一份文档和另一组问题时，仍然使用同一接口。</p>
+<p>这些场景中的分类是判断建议，不是事实证明或动作授权。工具执行、权限和复核流程由外部应用负责。把某个概率阈值用于自动化之前，需要先在实际业务的代表性数据上验证分数表现。</p>
+<h2>相较于让 LLM 生成文字答案，有什么好处？</h2>
+<p><strong>当前 Open JEV 后端本身就是 LLM。</strong> 优势来自面向判断任务的接口与执行方式，对照的是让通用聊天模型生成文字或 JSON 答案的使用方式，并不是说 LLM 无法完成这些任务。</p>
+<table>
+<thead>
+<tr>
+<th>实际好处</th>
+<th>Open JEV 提供什么</th>
+<th>需要区分的边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输出选项可控</td>
+<td>成功响应只会选择指定候选 ID，由程序构造 JSON</td>
+<td>格式合法的选择仍可能在语义上错误</td>
+</tr>
+<tr>
+<td>减少答案解析工作</td>
+<td>应用直接读取 ID 与数值分数，无需从长文本中提取答案</td>
+<td>具有结构化输出能力的 LLM 接口也能减少解析工作</td>
+</tr>
+<tr>
+<td>每个候选都有分数</td>
+<td>直接从模型 logits 计算分数，不让模型在回复中编写概率数字</td>
+<td>logits 分数并不自动具有校准性，也不保证优于其他评分方法</td>
+</tr>
+<tr>
+<td>无需解码解释文字</td>
+<td>一次前向后读取标签分布，不生成一段解释</td>
+<td>可以省去相应的输出生成工作，但不代表端到端速度已优于优化后的 LLM 打分器</td>
+</tr>
+<tr>
+<td>本地控制</td>
+<td>文档中的本地部署无需把资料发往托管模型 API</td>
+<td>本地 LLM 也有这一优势；硬件、内存和电力仍有成本</td>
+</tr>
+<tr>
+<td>工作流接口可复用</td>
+<td>不同业务问题共用资料、问题、候选这一请求结构</td>
+<td>这是集成便利，不是独有的模型发明</td>
+</tr>
+<tr>
+<td>实验结果可追踪</td>
+<td>响应标明源模型、转换副本与评分协议</td>
+<td>复现仍需保留输入、版本及执行环境</td>
+</tr>
+</tbody>
+</table>
+<p>当答案可以事先列举、软件需要一个选择或分布时，这种接口比较合适。需要解释、文案、代码或无法预先列举的答案时，通用文本生成接口更合适。两者也可以组合使用：Open JEV 建议分支，需要撰写回复时，再交给另一次语言模型调用。</p>
+<p>目前<strong>不宣称</strong>准确率高于同一个底座 LLM、任何任务都更快或更便宜、概率已经校准、不会发生语义错误，或已经实现多问题共享资料加速。下方冻结测量记录反映的是现阶段实际证据。</p>
+<h2>启动：Apple Silicon</h2>
+<p>本机验证环境：Apple M3、16 GB 统一内存、Python 3.14。其他平台和依赖组合尚未验证。源权重约 8 GB，独立 MLX 8 位副本约 4 GB；另需预留虚拟环境和缓存空间。</p>
+<pre><code class="language-bash"># 在仓库根目录运行。首次安装与模型下载需要联网。
+python3 -m venv .venv-mlx
+.venv-mlx/bin/python -m pip install -r requirements-mlx.lock.txt
+.venv-mlx/bin/python scripts/fetch_instruction.py \
+  --repo Qwen/Qwen3-4B-Instruct-2507 \
+  --revision cdbee75f17c01a7cc42f958dc650907174af0554 \
+  --out data/instruction-4b-assets.json
+.venv-mlx/bin/python scripts/convert_instruction_mlx.py
+
+DECISION_BACKEND=mlx \
+DECISION_ASSETS=data/instruction-4b-mlx8-assets.json \
+.venv-mlx/bin/python -m uvicorn decisionmaking.server:app \
+  --host 127.0.0.1 --port 8766
+</code></pre>
+<p>打开 <strong>http://127.0.0.1:8766/</strong>，Ctrl-C 停止。下载完成后推理在本地运行。内存有限时不要同时运行多个大模型进程。</p>
+<p>开发环境的 <code>scripts/run_instruction_demo.sh</code> 会额外核对本机已审计副本。以上显式命令可运行新转换的模型，但不代表该副本已经复现冻结成绩。只有本机同时存在测试集和身份匹配的报告时，网页才展示对应评测面板。源码发布包不包含这些数据集或模型权重，历史结果可在下方查看。</p>
+<h2>API</h2>
+<pre><code class="language-bash">curl http://127.0.0.1:8766/decide \
+  -H 'Content-Type: application/json' \
+  -d '{
+    &quot;state&quot;: &quot;包裹预计周四送达，请不要给收件人打电话。&quot;,
+    &quot;questions&quot;: [{
+      &quot;id&quot;: &quot;arrival&quot;,
+      &quot;type&quot;: &quot;choice&quot;,
+      &quot;question&quot;: &quot;包裹预计什么时候送达？&quot;,
+      &quot;options&quot;: [
+        {&quot;id&quot;: &quot;tue&quot;, &quot;description&quot;: &quot;周二&quot;},
+        {&quot;id&quot;: &quot;thu&quot;, &quot;description&quot;: &quot;周四&quot;}
+      ]
+    }]
+  }'
+</code></pre>
+<p>返回 <code>choice</code>、<code>probabilities</code>、<code>elapsed_ms</code>、设备、源权重版本和转换副本标识。交互文档 <code>/docs</code>，模型状态 <code>/status</code>。Binary 必须有两个候选，<code>positive_id</code> 对应其中一个 ID；网页把第一个候选作为正例。</p>
+<p>限制：每题 2–8 个候选，每题含聊天模板的完整输入最多 4096 tokens；网页最多 16 题，API 最多 100 题。超长报错，不静默截断。Score 仅保留实验 schema，没有完成质量验证，网页不开放。</p>
+<p>概率是候选标签分数归一化后的相对分布，不是已验证的真实正确率。允许接近 100%，不人为压平；准确率、校准与稳健性分别评测。</p>
+<h2>冻结质量基线</h2>
+<p>快照日期：<strong>2026-09-17</strong>。源权重版本：<code>cdbee75f17c01a7cc42f958dc650907174af0554</code>。见<a href="release/benchmark-summary.json">机器可读汇总</a>和<a href="release/FREEZE.html">冻结记录</a>。</p>
+<table>
+<thead>
+<tr>
+<th>本地基线</th>
+<th style="text-align:right">固定开发挑战</th>
+<th style="text-align:right">阅读子集</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3-0.6B 指令模型，FP16</td>
+<td style="text-align:right">155/236（65.7%）</td>
+<td style="text-align:right">74/128（57.8%）</td>
+</tr>
+<tr>
+<td>Qwen3-4B-Instruct-2507，FP16</td>
+<td style="text-align:right">212/236（89.8%）</td>
+<td style="text-align:right">125/128（97.7%）</td>
+</tr>
+<tr>
+<td>同源 4B，MLX 8 位</td>
+<td style="text-align:right">212/236（89.8%）</td>
+<td style="text-align:right">125/128（97.7%）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>开发挑战覆盖邮件操作、灯光、交际目的与规则判断，不是独立最终验收；分任务、分语言筛选仍未全部通过。</li>
+<li>阅读子集为 <strong>32 个 Belebele 资料族 × 四种语言视图</strong>，并非 128 篇独立资料。未用于项目训练或调参，是否进入过底座预训练未知，不代表完整 Belebele 基准。</li>
+<li>MLX 阅读成绩：英→英 30/32、英→中 32/32、中→英 31/32、中→中 32/32；箭头表示资料语言→问题及答案语言。</li>
+<li>0.6B 到 4B 的开发准确率提高 24.2 个百分点，属于不同基础模型之间的比较，不是自研结构消融。</li>
+<li>FP16 与 MLX 的 364 条首选全部一致，但概率<strong>并不相同</strong>：开发组最大单候选绝对偏差 0.1854，阅读组 0.0633，不能称为无损量化。</li>
+</ul>
+<h2>本机性能观察</h2>
+<p>Apple M3 / 16 GB；八个固定短 HTTP 请求，顺序观察，不是严格控制负载的硬件基准。</p>
+<p><img src="docs/images/performance-zh.png" alt="Open JEV 本机延迟图：请求中位耗时与不同轮次的首次请求" /></p>
+<p>图表由冻结汇总数据生成。两幅图均从零开始，分别使用各自的毫秒刻度；首次请求各柱对应不同运行条件。</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align:right">较早 FP16 运行时</th>
+<th style="text-align:right">MLX 8 位运行时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>八请求中位耗时</td>
+<td style="text-align:right">558 ms</td>
+<td style="text-align:right">533 ms</td>
+</tr>
+<tr>
+<td>该轮首次请求</td>
+<td style="text-align:right">8007 ms</td>
+<td style="text-align:right">555 ms</td>
+</tr>
+<tr>
+<td>空闲 84 秒后首次请求</td>
+<td style="text-align:right">无同条件对照</td>
+<td style="text-align:right">657 ms</td>
+</tr>
+<tr>
+<td>评测期间框架统计峰值</td>
+<td style="text-align:right">MPS 8.35 GB</td>
+<td style="text-align:right">MLX 4.60 GB</td>
+</tr>
+</tbody>
+</table>
+<p>观测中位延迟降低约 <strong>4.6%</strong>，不是普遍提升十倍或二十倍。另一次旧版测试首次请求达到 13.5 秒。没有答案缓存或持续后台预热。两框架内存统计口径不同，不能当作严格的整进程内存对照。长资料、多问题、冷启动及其他程序负载会影响延迟。详见 <a href="PERFORMANCE.html">PERFORMANCE.md</a>。</p>
+<p><strong>尚未完成与 Jev、GLiClass、GLiNER2 或 CAPPr 的同条件性能对比</strong>，不能直接比较各方宣传数字。</p>
+<h2>后续方向</h2>
+<ol>
+<li>按资料族隔离的独立双语评测与公平开源基线。</li>
+<li>公共前缀 KV 复用及有限问题批处理，保持候选语义。</li>
+<li>只有对照实验证明有质量与效率价值时，才扩大通用决策模型训练；用户错例用于回归，不进行专项补题训练。</li>
+</ol>
+<p>原共享资料模型及其训练脚本属于研究历史，不是当前部署的 4B 模型。详见<a href="ROADMAP_AND_POSITIONING.html">路线图</a>。相关工作：<a href="https://github.com/kddubey/cappr">CAPPr</a>、<a href="https://github.com/eth-sri/lmql">LMQL</a>、<a href="https://github.com/Knowledgator/GLiClass">GLiClass</a>、<a href="https://github.com/fastino-ai/GLiNER2">GLiNER2</a>、<a href="https://github.com/typesafe-ai/system-one-adapter-python">TypeSafe 的 LLM 适配器</a>。不主张候选打分、自然语言标签或缓存是本项目首创。</p>
+<h2>开源范围与许可</h2>
+<p>项目代码采用 Apache-2.0，见 <a href="LICENSE">LICENSE</a>。第三方权重及数据保留各自许可；项目许可不授予 TypeSafe/Jev 品牌使用权。</p>
+<ul>
+<li>当前基础模型：<a href="https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507">Qwen3-4B-Instruct-2507</a>，模型资产标注 Apache-2.0，另行下载。</li>
+<li>阅读评测：<a href="https://huggingface.co/datasets/facebook/belebele">Belebele</a>，CC-BY-SA-4.0；发布包不含原始数据或派生题目文本。</li>
+<li>历史研究还使用 Qwen3-Embedding、MASSIVE、XNLI。历史数据及训练权重不进入本次发布包，再分发须另外核查。</li>
+</ul>
+<p>上传目录排除本机环境、凭据、下载权重、原始及派生数据、本机路径、用户请求日志和更名前快照。包含汇总成绩与校验值，尚未包含完整独立复现评测的全部材料；完整评测复现是后续发布里程碑。见<a href="release/PUBLISHING.html">发布清单</a>。</p>
+</body></html>

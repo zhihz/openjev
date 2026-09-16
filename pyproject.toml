@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "decisionmaking"
+version = "0.1.0"
+description = "Open JEV: local bilingual candidate probability decisions (research preview)"
+requires-python = ">=3.11"
+dependencies = ["torch>=2.6", "transformers>=4.51,<6", "numpy>=2", "fastapi>=0.115", "uvicorn>=0.30", "huggingface_hub>=0.30"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "httpx>=0.28"]
+
+[tool.setuptools]
+packages = ["decisionmaking"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
