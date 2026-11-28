@@ -25,12 +25,14 @@ Open JEV 基于冻结的 `Qwen3-4B-Instruct-2507`（固定版本 `cdbee75f17c01a
 
 | 变体配置 | Acc | Pair acc | SelAcc@0.85 (覆盖率) | NLL | Brier | ECE | Flip | Esc% | p50 ms | 8Q p50 ms | VRAM MB |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `openjev-base` | 69.3% | 30.2% | 70.1% (96.8%) | 4.552 | 0.598 | 0.294 | 14.1% | - | $\colorbox{#dbeafe}{\color{#1e3a8a}\textbf{\ 205\ }}$ | 1,117 | $\colorbox{#dbeafe}{\color{#1e3a8a}\textbf{\ 8,004\ }}$ |
-| `openjev-kv-debias` | 71.0% | 31.1% | 72.1% (93.9%) | 3.930 | 0.556 | 0.267 | $\colorbox{#16a34a}{\color{white}\textbf{\ 11.1\%\ }}$ | - | 437 | $\colorbox{#16a34a}{\color{white}\textbf{\ 792\ }}$ | 8,499 |
-| `openjev-kv-debias+tempcal` | 71.0% | 31.1% | 92.3% (32.0%) | 0.814 | 0.415 | 0.046 | $\colorbox{#16a34a}{\color{white}\textbf{\ 11.1\%\ }}$ | - | 438 | $\colorbox{#16a34a}{\color{white}\textbf{\ 792\ }}$ | 8,499 |
-| $\colorbox{#15803d}{\color{white}\textbf{\ openjev-kv-debias+dyncal\ }}$ | 71.0% | 31.1% | $\colorbox{#16a34a}{\color{white}\textbf{\ 93.9\%\ }}$ (32.0%) | 0.798 | 0.405 | $\colorbox{#16a34a}{\color{white}\textbf{\ 0.034\ }}$ | $\colorbox{#16a34a}{\color{white}\textbf{\ 11.1\%\ }}$ | - | 438 | $\colorbox{#16a34a}{\color{white}\textbf{\ 792\ }}$ | 8,499 |
-| `openjev-adaptive-think` | $\colorbox{#16a34a}{\color{white}\textbf{\ 72.9\%\ }}$ | $\colorbox{#16a34a}{\color{white}\textbf{\ 37.8\%\ }}$ | 74.0% (97.7%) | 4.142 | 0.527 | 0.262 | 18.2% | 29.1% | 536 | 849 | 8,499 |
-| $\colorbox{#15803d}{\color{white}\textbf{\ openjev-adaptive-think+dyncal\ }}$ | $\colorbox{#16a34a}{\color{white}\textbf{\ 72.9\%\ }}$ | $\colorbox{#16a34a}{\color{white}\textbf{\ 37.8\%\ }}$ | 93.0% (36.9%) | $\colorbox{#16a34a}{\color{white}\textbf{\ 0.782\ }}$ | $\colorbox{#16a34a}{\color{white}\textbf{\ 0.386\ }}$ | 0.042 | 18.2% | 29.1% | 538 | 849 | 8,499 |
+| `openjev-base` | 69.3% | 30.2% | 70.1% (96.8%) | 4.552 | 0.598 | 0.294 | 14.1% | - | 🔵 **`205`** | 1,117 | 🔵 **`8,004`** |
+| `openjev-kv-debias` | 71.0% | 31.1% | 72.1% (93.9%) | 3.930 | 0.556 | 0.267 | 🟢 **`11.1%`** | - | 437 | 🟢 **`792`** | 8,499 |
+| `openjev-kv-debias+tempcal` | 71.0% | 31.1% | 92.3% (32.0%) | 0.814 | 0.415 | 0.046 | 🟢 **`11.1%`** | - | 438 | 🟢 **`792`** | 8,499 |
+| 🟢 **`openjev-kv-debias+dyncal`** | 71.0% | 31.1% | 🟢 **`93.9%`** (32.0%) | 0.798 | 0.405 | 🟢 **`0.034`** | 🟢 **`11.1%`** | - | 438 | 🟢 **`792`** | 8,499 |
+| `openjev-adaptive-think` | 🟢 **`72.9%`** | 🟢 **`37.8%`** | 74.0% (97.7%) | 4.142 | 0.527 | 0.262 | 18.2% | 29.1% | 536 | 849 | 8,499 |
+| 🟢 **`openjev-adaptive-think+dyncal`** | 🟢 **`72.9%`** | 🟢 **`37.8%`** | 93.0% (36.9%) | 🟢 **`0.782`** | 🟢 **`0.386`** | 0.042 | 18.2% | 29.1% | 538 | 849 | 8,499 |
+
+*高亮图例：* 🟢 = Open JEV 最优指标或推荐配置；🔵 = 最低延迟、最低显存或最低翻转率。
 
 *说明：* (1) 校准后 `SelAcc@0.85` 切换至更严格的置信工作点（覆盖率由 `96.8%` 降至 `32.0%` / `36.9%`），以覆盖率换取高精度而非固定覆盖率下的提升。(2) 单题 `p50` 由 `205 ms` 升至 `437–538 ms`（`2.1×–2.6×`），源于双轮去偏与 System 2 短思考。(3) 第 2 步纯 KV 消融（[`reports/step2-ablation-comparison.json`](reports/step2-ablation-comparison.json)，`n=578`）：仅启用 `prefix_kv`（`qwen3-4b-kv`）即可将 `8Q p50` 从 `904 ms` 降至 `623 ms`（`-31.1%`），且保持 `67.6%` 准确率不变。
 
@@ -40,11 +42,11 @@ Open JEV 基于冻结的 `Qwen3-4B-Instruct-2507`（固定版本 `cdbee75f17c01a
 
 | 模型 | $n$ (跳过) | Acc | Pair acc | SelAcc@0.85 (覆盖率) | NLL | Brier | ECE | Flip | p50 ms | 8Q p50 ms | VRAM MB |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| $\colorbox{#15803d}{\color{white}\textbf{\ Open JEV (KV+Debias+DynCal)\ }}$ | 772 (6) | 71.0% | 31.1% | 93.9% (32.0%) | 0.798 | 0.405 | $\colorbox{#16a34a}{\color{white}\textbf{\ 0.034\ }}$ | 11.1% | 438 | 792 | 8,499 |
-| $\colorbox{#15803d}{\color{white}\textbf{\ Open JEV (Adaptive+DynCal)\ }}$ | 772 (6) | $\colorbox{#16a34a}{\color{white}\textbf{\ 72.9\%\ }}$ | $\colorbox{#16a34a}{\color{white}\textbf{\ 37.8\%\ }}$ | 93.0% (36.9%) | $\colorbox{#16a34a}{\color{white}\textbf{\ 0.782\ }}$ | $\colorbox{#16a34a}{\color{white}\textbf{\ 0.386\ }}$ | 0.042 | 18.2% | 538 | 849 | 8,499 |
-| `laya-421m` | 778 (0) | 45.8% | 14.2% | 100.0% (0.8%) | 1.210 | 0.651 | 0.066 | 32.0% | $\colorbox{#dbeafe}{\color{#1e3a8a}\textbf{\ 45\ }}$ | $\colorbox{#dbeafe}{\color{#1e3a8a}\textbf{\ 148\ }}$ | 2,409 |
+| 🟢 **`Open JEV (KV+Debias+DynCal)`** | 772 (6) | 71.0% | 31.1% | 93.9% (32.0%) | 0.798 | 0.405 | 🟢 **`0.034`** | 11.1% | 438 | 792 | 8,499 |
+| 🟢 **`Open JEV (Adaptive+DynCal)`** | 772 (6) | 🟢 **`72.9%`** | 🟢 **`37.8%`** | 93.0% (36.9%) | 🟢 **`0.782`** | 🟢 **`0.386`** | 0.042 | 18.2% | 538 | 849 | 8,499 |
+| `laya-421m` | 778 (0) | 45.8% | 14.2% | 100.0% (0.8%) | 1.210 | 0.651 | 0.066 | 32.0% | 🔵 **`45`** | 🔵 **`148`** | 2,409 |
 | `gliclass-multilang` | 778 (0) | 37.0% | 8.4% | N/A* | N/A* | N/A* | N/A* | 20.0% | 108 | 446 | 3,480 |
-| `bge-reranker-v2-m3` | 778 (0) | 34.6% | 4.9% | 42.6% (7.8%) | 1.519 | 0.764 | 0.126 | $\colorbox{#dbeafe}{\color{#1e3a8a}\textbf{\ 0.0\%\ }}$ | 53 | 164 | $\colorbox{#dbeafe}{\color{#1e3a8a}\textbf{\ 1,789\ }}$ |
+| `bge-reranker-v2-m3` | 778 (0) | 34.6% | 4.9% | 42.6% (7.8%) | 1.519 | 0.764 | 0.126 | 🔵 **`0.0%`** | 53 | 164 | 🔵 **`1,789`** |
 
 *对比口径与附注：*
 1. **`gliclass-multilang` 标注 `N/A*`：** 冻结的 Colab T4 运行调用了 `ZeroShotClassificationPipeline(..., classification_type="single-label")`，仅返回 Top-1 标签并将其他候选置零，导致 `SelAcc`、`NLL`、`Brier` 与 `ECE` 失真；已在 [`eval/competitors.py`](eval/competitors.py) 中修复为 `classification_type="multi-label"` 供后续复测。
@@ -58,8 +60,8 @@ Open JEV 基于冻结的 `Qwen3-4B-Instruct-2507`（固定版本 `cdbee75f17c01a
 | 模型 | DecideBench ($n=450$) | S1MB ($n=194/200$) | Belebele ($n=128$) | `en→en` ($n=676/682$) | 运行特征定位 |
 |---|---:|---:|---:|---:|---|
 | `openjev-base` | 59.1% | 74.2% (194) | 97.7% | 65.1% (676) | 未校准单步基线（`205 ms` `p50`） |
-| $\colorbox{#15803d}{\color{white}\textbf{\ Open JEV (KV+Debias+DynCal)\ }}$ | 60.4% | $\colorbox{#16a34a}{\color{white}\textbf{\ 77.8\%\ }}$ (194) | 97.7% | 67.2% (676) | 最低 OOF ECE（`0.034`），`11.1%` 翻转率，`792 ms` `8Q p50` |
-| $\colorbox{#15803d}{\color{white}\textbf{\ Open JEV (Adaptive+DynCal)\ }}$ | $\colorbox{#16a34a}{\color{white}\textbf{\ 63.6\%\ }}$ | 77.3% (194) | $\colorbox{#16a34a}{\color{white}\textbf{\ 99.2\%\ }}$ | $\colorbox{#16a34a}{\color{white}\textbf{\ 69.2\%\ }}$ (676) | 最高准确率（`72.9%` / `37.8%` Pair，`0.782` NLL） |
+| 🟢 **`Open JEV (KV+Debias+DynCal)`** | 60.4% | 🟢 **`77.8%`** (194) | 97.7% | 67.2% (676) | 最低 OOF ECE（`0.034`），`11.1%` 翻转率，`792 ms` `8Q p50` |
+| 🟢 **`Open JEV (Adaptive+DynCal)`** | 🟢 **`63.6%`** | 77.3% (194) | 🟢 **`99.2%`** | 🟢 **`69.2%`** (676) | 最高准确率（`72.9%` / `37.8%` Pair，`0.782` NLL） |
 | `laya-421m` | 44.2% | 59.5% (200) | 29.7% | 48.7% (682) | 极致低延迟英文端侧模型（`45 ms`，`2.4 GB`），`en→en` 低 `20.5 pp` |
 | `gliclass-multilang` | 33.6% | 46.5% (200) | 34.4% | 37.7% (682) | 零样本多语言分类基线（`108 ms`，`3.5 GB`） |
 | `bge-reranker-v2-m3` | 30.0% | 44.5% (200) | 35.2% | 34.8% (682) | 顺序不变（`0.0%` 翻转）检索重排器（`53 ms`，`1.8 GB`） |
