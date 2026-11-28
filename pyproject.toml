@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "decisionmaking"
 version = "0.1.0"
 description = "Open JEV: local bilingual candidate probability decisions (research preview)"
+license = "Apache-2.0"
 requires-python = ">=3.11"
 dependencies = ["torch>=2.6", "transformers>=4.51,<6", "numpy>=2", "fastapi>=0.115", "uvicorn>=0.30", "huggingface_hub>=0.30"]
 

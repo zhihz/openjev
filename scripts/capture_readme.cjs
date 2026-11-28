@@ -8,6 +8,9 @@ const fs=require('fs');
  try{
   await page.goto('http://127.0.0.1:8766/');
   await page.waitForFunction(()=>!document.getElementById('run').disabled);
+  const demoMode=process.env.DEMO_MODE||'kv-debias+dyncal';
+  const modeBtn=page.locator(`[data-mode="${demoMode}"]`);
+  if(await modeBtn.isEnabled())await modeBtn.click();
   for(const lang of ['en','zh']){
    if(lang==='zh'){await page.locator('#language').click();await page.locator('#zhExample').click();}
    const responsePromise=page.waitForResponse(r=>r.url().endsWith('/decide')&&r.request().method()==='POST');

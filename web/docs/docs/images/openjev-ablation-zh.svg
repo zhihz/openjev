@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400" role="img" aria-label="Open JEV 消融演进对比（N = 772，零基座微调）">
+  <title>Open JEV 消融演进对比（N = 772，零基座微调）</title>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; }
+      .num { font-variant-numeric: tabular-nums; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="958" height="398" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="26.0" y="34.0" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">Open JEV 消融演进对比（N = 772，零基座微调）</text>
+  <text x="26.0" y="54.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Colab T4 实测（n=772）：4 项零基座微调模块将准确率提至 72.9%，5 折 OOF ECE 降幅 86%+</text>
+  <rect x="24" y="68" width="446" height="314" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="490" y="68" width="446" height="314" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="40.0" y="92.0" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">准确率与高置信选择性准确率 (%)</text>
+  <rect x="40" y="103" width="10" height="10" rx="2" fill="#3b82f6"/>
+  <text x="55.0" y="112.0" font-size="10.5" font-weight="600" fill="#334155" text-anchor="start">总准确率 Overall</text>
+  <rect x="165" y="103" width="10" height="10" rx="2" fill="#8b5cf6"/>
+  <text x="180.0" y="112.0" font-size="10.5" font-weight="600" fill="#334155" text-anchor="start">成对准确率 Pair</text>
+  <rect x="285" y="103" width="10" height="10" rx="2" fill="#16a34a"/>
+  <text x="300.0" y="112.0" font-size="10.5" font-weight="600" fill="#334155" text-anchor="start">选择性准确率 Sel@0.85</text>
+  <line x1="62" y1="336.0" x2="452" y2="336.0" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="56.0" y="339.5" font-size="9.5" font-weight="400" fill="#64748b" text-anchor="end" class="num">0%</text>
+  <line x1="62" y1="285.5" x2="452" y2="285.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="56.0" y="289.0" font-size="9.5" font-weight="400" fill="#64748b" text-anchor="end" class="num">25%</text>
+  <line x1="62" y1="235.0" x2="452" y2="235.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="56.0" y="238.5" font-size="9.5" font-weight="400" fill="#64748b" text-anchor="end" class="num">50%</text>
+  <line x1="62" y1="184.5" x2="452" y2="184.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="56.0" y="188.0" font-size="9.5" font-weight="400" fill="#64748b" text-anchor="end" class="num">75%</text>
+  <line x1="62" y1="134.0" x2="452" y2="134.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="56.0" y="137.5" font-size="9.5" font-weight="400" fill="#64748b" text-anchor="end" class="num">100%</text>
+  <rect x="71.0" y="196.0" width="22" height="140.0" rx="3" fill="#3b82f6"/>
+  <text x="82.0" y="191.0" font-size="9.5" font-weight="600" fill="#1e293b" text-anchor="middle" class="num">69.3</text>
+  <rect x="97.0" y="275.0" width="22" height="61.0" rx="3" fill="#8b5cf6"/>
+  <text x="108.0" y="270.0" font-size="9.5" font-weight="600" fill="#1e293b" text-anchor="middle" class="num">30.2</text>
+  <rect x="123.0" y="194.3" width="22" height="141.7" rx="3" fill="#16a34a"/>
+  <text x="134.0" y="189.3" font-size="9.5" font-weight="700" fill="#15803d" text-anchor="middle" class="num">70.1</text>
+  <text x="108.0" y="353.0" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">Base 基线</text>
+  <rect x="165.0" y="192.6" width="22" height="143.4" rx="3" fill="#3b82f6"/>
+  <text x="176.0" y="187.6" font-size="9.5" font-weight="600" fill="#1e293b" text-anchor="middle" class="num">71.0</text>
+  <rect x="191.0" y="273.2" width="22" height="62.8" rx="3" fill="#8b5cf6"/>
+  <text x="202.0" y="268.2" font-size="9.5" font-weight="600" fill="#1e293b" text-anchor="middle" class="num">31.1</text>
+  <rect x="217.0" y="190.3" width="22" height="145.7" rx="3" fill="#16a34a"/>
+  <text x="228.0" y="185.3" font-size="9.5" font-weight="700" fill="#15803d" text-anchor="middle" class="num">72.1</text>
+  <text x="202.0" y="353.0" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">KV+Debias</text>
+  <rect x="259.0" y="192.6" width="22" height="143.4" rx="3" fill="#3b82f6"/>
+  <text x="270.0" y="187.6" font-size="9.5" font-weight="600" fill="#1e293b" text-anchor="middle" class="num">71.0</text>
+  <rect x="285.0" y="273.2" width="22" height="62.8" rx="3" fill="#8b5cf6"/>
+  <text x="296.0" y="268.2" font-size="9.5" font-weight="600" fill="#1e293b" text-anchor="middle" class="num">31.1</text>
+  <rect x="311.0" y="146.3" width="22" height="189.7" rx="3" fill="#16a34a"/>
+  <text x="322.0" y="141.3" font-size="9.5" font-weight="700" fill="#15803d" text-anchor="middle" class="num">93.9</text>
+  <text x="296.0" y="353.0" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">+DynCal</text>
+  <rect x="353.0" y="188.7" width="22" height="147.3" rx="3" fill="#3b82f6"/>
+  <text x="364.0" y="183.7" font-size="9.5" font-weight="600" fill="#1e293b" text-anchor="middle" class="num">72.9</text>
+  <rect x="379.0" y="259.7" width="22" height="76.3" rx="3" fill="#8b5cf6"/>
+  <text x="390.0" y="254.7" font-size="9.5" font-weight="600" fill="#1e293b" text-anchor="middle" class="num">37.8</text>
+  <rect x="405.0" y="148.2" width="22" height="187.8" rx="3" fill="#16a34a"/>
+  <text x="416.0" y="143.2" font-size="9.5" font-weight="700" fill="#15803d" text-anchor="middle" class="num">93.0</text>
+  <text x="390.0" y="353.0" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">Adaptive+DynCal</text>
+  <rect x="62" y="360" width="390" height="17" rx="4" fill="#dcfce7"/>
+  <text x="257.0" y="372.0" font-size="9.8" font-weight="700" fill="#15803d" text-anchor="middle" class="num">+3.6% Overall   +7.6% Pair   +22.8% Sel@0.85</text>
+  <text x="506.0" y="92.0" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">校准变化：ECE 与 NLL（越低越好）</text>
+  <line x1="506" y1="108" x2="524" y2="108" stroke="#16a34a" stroke-width="2.5"/>
+  <circle cx="515" cy="108" r="3.5" fill="#16a34a"/>
+  <text x="529.0" y="112.0" font-size="10.5" font-weight="600" fill="#15803d" text-anchor="start">ECE (↓)</text>
+  <line x1="595" y1="108" x2="613" y2="108" stroke="#6366f1" stroke-width="2.2" stroke-dasharray="5,3"/>
+  <rect x="601" y="105" width="6" height="6" fill="#6366f1"/>
+  <text x="618.0" y="112.0" font-size="10.5" font-weight="600" fill="#4338ca" text-anchor="start">NLL (↓)</text>
+  <line x1="536" y1="336.0" x2="888" y2="336.0" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="530.0" y="339.5" font-size="9.5" font-weight="400" fill="#15803d" text-anchor="end" class="num">0.00</text>
+  <line x1="536" y1="278.3" x2="888" y2="278.3" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="530.0" y="281.8" font-size="9.5" font-weight="400" fill="#15803d" text-anchor="end" class="num">0.10</text>
+  <line x1="536" y1="220.6" x2="888" y2="220.6" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="530.0" y="224.1" font-size="9.5" font-weight="400" fill="#15803d" text-anchor="end" class="num">0.20</text>
+  <line x1="536" y1="162.9" x2="888" y2="162.9" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="530.0" y="166.4" font-size="9.5" font-weight="400" fill="#15803d" text-anchor="end" class="num">0.30</text>
+  <text x="894.0" y="339.5" font-size="9.5" font-weight="400" fill="#4338ca" text-anchor="start" class="num">0.0</text>
+  <text x="894.0" y="278.9" font-size="9.5" font-weight="400" fill="#4338ca" text-anchor="start" class="num">1.5</text>
+  <text x="894.0" y="218.3" font-size="9.5" font-weight="400" fill="#4338ca" text-anchor="start" class="num">3.0</text>
+  <text x="894.0" y="157.7" font-size="9.5" font-weight="400" fill="#4338ca" text-anchor="start" class="num">4.5</text>
+  <line x1="536" y1="307.1" x2="888" y2="307.1" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <rect x="540" y="291.1" width="118" height="14" rx="3" fill="#dcfce7"/>
+  <text x="544.0" y="301.1" font-size="9.2" font-weight="700" fill="#15803d" text-anchor="start">ECE = 0.05 参考线</text>
+  <path d="M 574.0 336.0 L 574.0 166.4 L 666.0 182.2 L 758.0 316.2 L 850.0 311.6 L 850.0 336.0 Z" fill="#16a34a" fill-opacity="0.09"/>
+  <polyline points="574.0,152.1 666.0,177.2 758.0,303.8 850.0,304.4" fill="none" stroke="#6366f1" stroke-width="2.2" stroke-dasharray="6,3"/>
+  <polyline points="574.0,166.4 666.0,182.2 758.0,316.2 850.0,311.6" fill="none" stroke="#16a34a" stroke-width="2.8"/>
+  <rect x="570.5" y="148.6" width="7" height="7" fill="#6366f1" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="574.0" cy="166.4" r="4.5" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="574.0" y="143.1" font-size="9.5" font-weight="600" fill="#4338ca" text-anchor="middle" class="num">4.552</text>
+  <text x="574.0" y="181.4" font-size="9.8" font-weight="700" fill="#15803d" text-anchor="middle" class="num">0.294</text>
+  <text x="574.0" y="353.0" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">Base 基线</text>
+  <rect x="662.5" y="173.7" width="7" height="7" fill="#6366f1" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="666.0" cy="182.2" r="4.5" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="666.0" y="168.2" font-size="9.5" font-weight="600" fill="#4338ca" text-anchor="middle" class="num">3.930</text>
+  <text x="666.0" y="197.2" font-size="9.8" font-weight="700" fill="#15803d" text-anchor="middle" class="num">0.267</text>
+  <text x="666.0" y="353.0" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">KV+Debias</text>
+  <rect x="754.5" y="300.3" width="7" height="7" fill="#6366f1" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="758.0" cy="316.2" r="4.5" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="758.0" y="293.8" font-size="9.5" font-weight="600" fill="#4338ca" text-anchor="middle" class="num">0.798</text>
+  <text x="758.0" y="331.2" font-size="9.8" font-weight="700" fill="#15803d" text-anchor="middle" class="num">0.034</text>
+  <text x="758.0" y="353.0" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">+DynCal</text>
+  <rect x="846.5" y="300.9" width="7" height="7" fill="#6366f1" stroke="#ffffff" stroke-width="1"/>
+  <circle cx="850.0" cy="311.6" r="4.5" fill="#16a34a" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="850.0" y="294.4" font-size="9.5" font-weight="600" fill="#4338ca" text-anchor="middle" class="num">0.782</text>
+  <text x="850.0" y="326.6" font-size="9.8" font-weight="700" fill="#15803d" text-anchor="middle" class="num">0.042</text>
+  <text x="850.0" y="353.0" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">Adaptive+DynCal</text>
+  <rect x="536" y="360" width="352" height="17" rx="4" fill="#dcfce7"/>
+  <text x="712.0" y="372.0" font-size="9.8" font-weight="700" fill="#15803d" text-anchor="middle" class="num">ECE -88% (0.294 → 0.034)   |   NLL -83% (4.552 → 0.782)</text>
+</svg>

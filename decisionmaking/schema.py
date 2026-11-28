@@ -4,6 +4,9 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
+DecisionMode = Literal["base", "kv-debias+dyncal", "adaptive-think+dyncal"]
+
+
 class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
@@ -45,6 +48,7 @@ class Question(StrictModel):
 class DecisionRequest(StrictModel):
     state: str = Field(min_length=1, max_length=20000)
     questions: list[Question] = Field(min_length=1, max_length=100)
+    mode: DecisionMode = "base"
 
     @model_validator(mode="after")
     def unique_questions(self):

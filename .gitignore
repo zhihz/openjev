@@ -1,5 +1,9 @@
-.venv/
+.venv*/
+.tools/
 __pycache__/
+**/__pycache__/
+eval/__pycache__/
+*.py[cod]
 .pytest_cache/
 .cache/
 data/raw/
@@ -7,9 +11,9 @@ data/processed/
 data/features/
 checkpoints/*.pt
 *.egg-info/
+*.log
 reports/*.log
 
-.venv-mlx/
 checkpoints/instruction-4b-mlx8/
 
 release-local/

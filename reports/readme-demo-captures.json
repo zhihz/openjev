@@ -1,0 +1,418 @@
+{
+  "en": {
+    "base": {
+      "results": [
+        {
+          "id": "arrival",
+          "type": "choice",
+          "mode": "base",
+          "choice": "1",
+          "probabilities": {
+            "0": 9.559413942936482e-15,
+            "1": 1.0
+          },
+          "raw_label_logits": {
+            "1": 57.8125,
+            "0": 25.53125
+          },
+          "candidate_token_mass": 1.0,
+          "input_tokens": 121,
+          "calibration": "uncalibrated distribution conditional on supplied candidate labels"
+        },
+        {
+          "id": "contact",
+          "type": "binary",
+          "mode": "base",
+          "choice": "no",
+          "probabilities": {
+            "yes": 1.6009005712335107e-14,
+            "no": 1.0
+          },
+          "raw_label_logits": {
+            "no": 59.21875,
+            "yes": 27.453125
+          },
+          "candidate_token_mass": 1.0,
+          "input_tokens": 121,
+          "calibration": "uncalibrated distribution conditional on supplied candidate labels",
+          "probability": 1.6009005712335107e-14
+        }
+      ],
+      "elapsed_ms": 199.6675359996516,
+      "device": "cuda",
+      "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "protocol_sha256": "fitted-demo",
+      "status": "instruction_baseline",
+      "mode": "base",
+      "supported_modes": [
+        "base",
+        "kv-debias+dyncal",
+        "adaptive-think+dyncal"
+      ],
+      "timings": [
+        {
+          "id": "arrival",
+          "prepare_ms": 1.6838569999890751,
+          "forward_and_transfer_ms": 85.6784460002018,
+          "readout_ms": 26.78752199972223
+        },
+        {
+          "id": "contact",
+          "prepare_ms": 1.4553330001945142,
+          "forward_and_transfer_ms": 82.58414900001299,
+          "readout_ms": 1.3654829999723006
+        }
+      ],
+      "implementation": "torch-single-transfer-v1",
+      "scope": "Frozen general instruction baseline; no project training; not shared-state"
+    },
+    "kv-debias+dyncal": {
+      "results": [
+        {
+          "id": "arrival",
+          "type": "choice",
+          "mode": "kv-debias+dyncal",
+          "choice": "1",
+          "probabilities": {
+            "0": 0.012146243089364843,
+            "1": 0.987853756910635
+          },
+          "raw_label_logits": {
+            "0": -26.0615662125214,
+            "1": -4.803935027564591e-12
+          },
+          "temperature": 5.925083273956473,
+          "perm_tv_distance": 3.5573421861618164e-12,
+          "calibration": "dynamic temperature scaling (mode=kv-debias+dyncal, T=5.93)",
+          "candidate_token_mass": 1.0,
+          "input_tokens": 121
+        },
+        {
+          "id": "contact",
+          "type": "binary",
+          "mode": "kv-debias+dyncal",
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.010418745537313846,
+            "no": 0.9895812544626861
+          },
+          "raw_label_logits": {
+            "yes": -26.697389270483406,
+            "no": -2.543742994024394e-12
+          },
+          "temperature": 5.8628224166730005,
+          "perm_tv_distance": 9.323540290969234e-15,
+          "calibration": "dynamic temperature scaling (mode=kv-debias+dyncal, T=5.86)",
+          "candidate_token_mass": 1.0,
+          "input_tokens": 121,
+          "probability": 0.010418745537313846
+        }
+      ],
+      "elapsed_ms": 345.62479700025506,
+      "device": "cuda",
+      "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "protocol_sha256": "fitted-demo",
+      "status": "instruction_baseline",
+      "mode": "kv-debias+dyncal",
+      "supported_modes": [
+        "base",
+        "kv-debias+dyncal",
+        "adaptive-think+dyncal"
+      ],
+      "shared_prefix_tokens": 93,
+      "timings": [
+        {
+          "id": "arrival",
+          "readout_ms": 0.9767840001586592
+        },
+        {
+          "id": "contact",
+          "readout_ms": 0.7215539999378962
+        }
+      ],
+      "implementation": "torch-single-transfer-v1",
+      "scope": "Frozen general instruction baseline; no project training; not shared-state"
+    },
+    "adaptive-think+dyncal": {
+      "results": [
+        {
+          "id": "arrival",
+          "type": "choice",
+          "mode": "adaptive-think+dyncal",
+          "choice": "1",
+          "probabilities": {
+            "0": 0.013998343506796563,
+            "1": 0.9860016564932035
+          },
+          "raw_label_logits": {
+            "0": -26.0615662125214,
+            "1": -4.803935027564591e-12
+          },
+          "temperature": 6.125331898705929,
+          "perm_tv_distance": 3.5573421861618164e-12,
+          "calibration": "dynamic temperature scaling (mode=adaptive-think+dyncal, T=6.13)",
+          "candidate_token_mass": 1.0,
+          "input_tokens": 121,
+          "escalated": false,
+          "uncertainty_score": 0.016029789468746225,
+          "thinking_tokens": 0
+        },
+        {
+          "id": "contact",
+          "type": "binary",
+          "mode": "adaptive-think+dyncal",
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.01179728933504581,
+            "no": 0.9882027106649542
+          },
+          "raw_label_logits": {
+            "yes": -26.697389270483406,
+            "no": -2.543742994024394e-12
+          },
+          "temperature": 6.029196109481977,
+          "perm_tv_distance": 9.323540290969234e-15,
+          "calibration": "dynamic temperature scaling (mode=adaptive-think+dyncal, T=6.03)",
+          "candidate_token_mass": 1.0,
+          "input_tokens": 121,
+          "probability": 0.01179728933504581,
+          "escalated": false,
+          "uncertainty_score": 0.013965978630877673,
+          "thinking_tokens": 0
+        }
+      ],
+      "elapsed_ms": 332.82008900005167,
+      "device": "cuda",
+      "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "protocol_sha256": "fitted-demo",
+      "status": "instruction_baseline",
+      "mode": "adaptive-think+dyncal",
+      "supported_modes": [
+        "base",
+        "kv-debias+dyncal",
+        "adaptive-think+dyncal"
+      ],
+      "shared_prefix_tokens": 93,
+      "timings": [
+        {
+          "id": "arrival",
+          "readout_ms": 0.9819900001275528
+        },
+        {
+          "id": "contact",
+          "readout_ms": 0.7429620000038994
+        }
+      ],
+      "implementation": "torch-single-transfer-v1",
+      "scope": "Frozen general instruction baseline; no project training; not shared-state"
+    }
+  },
+  "zh": {
+    "base": {
+      "results": [
+        {
+          "id": "arrival",
+          "type": "choice",
+          "mode": "base",
+          "choice": "1",
+          "probabilities": {
+            "0": 2.1208485271803634e-14,
+            "1": 1.0
+          },
+          "raw_label_logits": {
+            "0": 25.484375,
+            "1": 56.96875
+          },
+          "candidate_token_mass": 1.0,
+          "input_tokens": 115,
+          "calibration": "uncalibrated distribution conditional on supplied candidate labels"
+        },
+        {
+          "id": "contact",
+          "type": "binary",
+          "mode": "base",
+          "choice": "no",
+          "probabilities": {
+            "yes": 2.4654052670908255e-13,
+            "no": 1.0
+          },
+          "raw_label_logits": {
+            "no": 62.0625,
+            "yes": 33.03125
+          },
+          "candidate_token_mass": 1.0,
+          "input_tokens": 118,
+          "calibration": "uncalibrated distribution conditional on supplied candidate labels",
+          "probability": 2.4654052670908255e-13
+        }
+      ],
+      "elapsed_ms": 142.8363850000096,
+      "device": "cuda",
+      "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "protocol_sha256": "fitted-demo",
+      "status": "instruction_baseline",
+      "mode": "base",
+      "supported_modes": [
+        "base",
+        "kv-debias+dyncal",
+        "adaptive-think+dyncal"
+      ],
+      "timings": [
+        {
+          "id": "arrival",
+          "prepare_ms": 1.0955299999295676,
+          "forward_and_transfer_ms": 64.01431300037075,
+          "readout_ms": 1.219396999658784
+        },
+        {
+          "id": "contact",
+          "prepare_ms": 1.0506739999982528,
+          "forward_and_transfer_ms": 74.00515000017549,
+          "readout_ms": 1.3434889997370192
+        }
+      ],
+      "implementation": "torch-single-transfer-v1",
+      "scope": "Frozen general instruction baseline; no project training; not shared-state"
+    },
+    "kv-debias+dyncal": {
+      "results": [
+        {
+          "id": "arrival",
+          "type": "choice",
+          "mode": "kv-debias+dyncal",
+          "choice": "1",
+          "probabilities": {
+            "0": 0.009834019839275324,
+            "1": 0.9901659801607247
+          },
+          "raw_label_logits": {
+            "0": -26.697389270483406,
+            "1": -2.543742994024394e-12
+          },
+          "temperature": 5.788648247068657,
+          "perm_tv_distance": 2.067208666973664e-14,
+          "calibration": "dynamic temperature scaling (mode=kv-debias+dyncal, T=5.79)",
+          "candidate_token_mass": 1.0,
+          "input_tokens": 115
+        },
+        {
+          "id": "contact",
+          "type": "binary",
+          "mode": "kv-debias+dyncal",
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.010126821014001676,
+            "no": 0.9898731789859984
+          },
+          "raw_label_logits": {
+            "yes": -26.697389270483406,
+            "no": -2.543742994024394e-12
+          },
+          "temperature": 5.826084830437628,
+          "perm_tv_distance": 2.280059932206732e-13,
+          "calibration": "dynamic temperature scaling (mode=kv-debias+dyncal, T=5.83)",
+          "candidate_token_mass": 1.0,
+          "input_tokens": 118,
+          "probability": 0.010126821014001676
+        }
+      ],
+      "elapsed_ms": 328.92400299988367,
+      "device": "cuda",
+      "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "protocol_sha256": "fitted-demo",
+      "status": "instruction_baseline",
+      "mode": "kv-debias+dyncal",
+      "supported_modes": [
+        "base",
+        "kv-debias+dyncal",
+        "adaptive-think+dyncal"
+      ],
+      "shared_prefix_tokens": 89,
+      "timings": [
+        {
+          "id": "arrival",
+          "readout_ms": 0.9663699997872754
+        },
+        {
+          "id": "contact",
+          "readout_ms": 0.7821939998393646
+        }
+      ],
+      "implementation": "torch-single-transfer-v1",
+      "scope": "Frozen general instruction baseline; no project training; not shared-state"
+    },
+    "adaptive-think+dyncal": {
+      "results": [
+        {
+          "id": "arrival",
+          "type": "choice",
+          "mode": "adaptive-think+dyncal",
+          "choice": "1",
+          "probabilities": {
+            "0": 0.011335522028658123,
+            "1": 0.9886644779713419
+          },
+          "raw_label_logits": {
+            "0": -26.697389270483406,
+            "1": -2.543742994024394e-12
+          },
+          "temperature": 5.974690609658826,
+          "perm_tv_distance": 2.067208666973664e-14,
+          "calibration": "dynamic temperature scaling (mode=adaptive-think+dyncal, T=5.97)",
+          "candidate_token_mass": 1.0,
+          "input_tokens": 115,
+          "escalated": false,
+          "uncertainty_score": 0.013965978630888776,
+          "thinking_tokens": 0
+        },
+        {
+          "id": "contact",
+          "type": "binary",
+          "mode": "adaptive-think+dyncal",
+          "choice": "no",
+          "probabilities": {
+            "yes": 0.011567562998610446,
+            "no": 0.9884324370013895
+          },
+          "raw_label_logits": {
+            "yes": -26.697389270483406,
+            "no": -2.543742994024394e-12
+          },
+          "temperature": 6.002225053705771,
+          "perm_tv_distance": 2.280059932206732e-13,
+          "calibration": "dynamic temperature scaling (mode=adaptive-think+dyncal, T=6.00)",
+          "candidate_token_mass": 1.0,
+          "input_tokens": 118,
+          "probability": 0.011567562998610446,
+          "escalated": false,
+          "uncertainty_score": 0.013965978631093279,
+          "thinking_tokens": 0
+        }
+      ],
+      "elapsed_ms": 352.85620599961476,
+      "device": "cuda",
+      "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "protocol_sha256": "fitted-demo",
+      "status": "instruction_baseline",
+      "mode": "adaptive-think+dyncal",
+      "supported_modes": [
+        "base",
+        "kv-debias+dyncal",
+        "adaptive-think+dyncal"
+      ],
+      "shared_prefix_tokens": 89,
+      "timings": [
+        {
+          "id": "arrival",
+          "readout_ms": 0.9121119996962079
+        },
+        {
+          "id": "contact",
+          "readout_ms": 0.683573000060278
+        }
+      ],
+      "implementation": "torch-single-transfer-v1",
+      "scope": "Frozen general instruction baseline; no project training; not shared-state"
+    }
+  }
+}

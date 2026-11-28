@@ -1,0 +1,532 @@
+{
+  "data": {
+    "decidebench": {
+      "n": 450
+    },
+    "s1mb": {
+      "error": "Config name is missing.\nPlease pick one among the available configs: ['aegis2', 'aqua_rat', 'arc', 'arct', 'argument_quality', 'babi_nli', 'banking77', 'bbq', 'boardgameqa', 'canttalk', 'civil_comments', 'cladder', 'clinc', 'contract_nli', 'corr2cause', 'creak', 'crows_pairs', 'dbpedia', 'defeasible_nli', 'esci', 'ethics', 'ethos', 'few_nerd', 'fol_nli', 'followir_core17', 'followir_news21', 'followir_robust04', 'go_emotions', 'gretel_pii', 'gsm8k', 'hans', 'hatecheck', 'hh_rlhf', 'hwu64', 'impli', 'laya__ag_news', 'laya__enron_spam', 'laya__typed_decisions', 'lexcomp', 'logical_entailment', 'lonli', 'massive', 'miqa', 'mtop', 'nlsat', 'open_jev__amount-extraction-control-v1', 'open_jev__browser-control-v1', 'open_jev__citation-control-v1', 'open_jev__context-retention-control-v1', 'open_jev__customer-control-v1', 'open_jev__drone-control-v1', 'open_jev__email-selection-control-v1', 'ope"
+    },
+    "belebele": {
+      "n": 128
+    }
+  },
+  "models": {
+    "qwen3-4b-openjev": {
+      "report": {
+        "overall": {
+          "n": 578,
+          "accuracy": 0.6764705882352942,
+          "nll": 5.014910040186645,
+          "multiclass_brier_sum": 0.6341292941840305,
+          "top_label_ece_10_equal_width_bins": 0.31244644832033597,
+          "bin_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 5,
+            "6": 4,
+            "7": 8,
+            "8": 11,
+            "9": 549
+          },
+          "selective_accuracy": {
+            "0.8": {
+              "n": 560,
+              "coverage": 0.9688581314878892,
+              "accuracy": 0.6803571428571429
+            },
+            "0.85": {
+              "n": 557,
+              "coverage": 0.9636678200692042,
+              "accuracy": 0.6840215439856373
+            },
+            "0.9": {
+              "n": 549,
+              "coverage": 0.9498269896193772,
+              "accuracy": 0.6848816029143898
+            },
+            "0.95": {
+              "n": 541,
+              "coverage": 0.9359861591695502,
+              "accuracy": 0.6913123844731978
+            }
+          }
+        },
+        "skipped": 0,
+        "pair": {
+          "pairs": 225,
+          "pair_accuracy": 0.3022222222222222
+        },
+        "by_benchmark": {
+          "decidebench": {
+            "n": 450,
+            "accuracy": 0.5911111111111111,
+            "nll": 6.401432729287944,
+            "top_label_ece_10_equal_width_bins": 0.3948675070868598
+          },
+          "belebele": {
+            "n": 128,
+            "accuracy": 0.9765625,
+            "nll": 0.14041621131489085,
+            "top_label_ece_10_equal_width_bins": 0.022684913594275713
+          }
+        },
+        "by_task_family": {
+          "decidebench/action_review": {
+            "n": 50,
+            "accuracy": 0.7,
+            "nll": 4.098491609753227,
+            "top_label_ece_10_equal_width_bins": 0.31049534797668454
+          },
+          "decidebench/agent_routing": {
+            "n": 50,
+            "accuracy": 0.7,
+            "nll": 5.576745527903935,
+            "top_label_ece_10_equal_width_bins": 0.29690955638885497
+          },
+          "decidebench/claim_support": {
+            "n": 50,
+            "accuracy": 0.6,
+            "nll": 4.1052751940428776,
+            "top_label_ece_10_equal_width_bins": 0.3763786458969116
+          },
+          "decidebench/content_moderation": {
+            "n": 50,
+            "accuracy": 0.52,
+            "nll": 7.634990077359166,
+            "top_label_ece_10_equal_width_bins": 0.4630346488952637
+          },
+          "decidebench/email_triage": {
+            "n": 50,
+            "accuracy": 0.66,
+            "nll": 6.121586989616182,
+            "top_label_ece_10_equal_width_bins": 0.33619220495224
+          },
+          "decidebench/returns_policy": {
+            "n": 50,
+            "accuracy": 0.64,
+            "nll": 4.499362062889872,
+            "top_label_ece_10_equal_width_bins": 0.32806084752082826
+          },
+          "decidebench/rollout_gate": {
+            "n": 50,
+            "accuracy": 0.22,
+            "nll": 11.938853415324358,
+            "top_label_ece_10_equal_width_bins": 0.7795850539207458
+          },
+          "decidebench/support_intent": {
+            "n": 50,
+            "accuracy": 0.84,
+            "nll": 3.4867404377034505,
+            "top_label_ece_10_equal_width_bins": 0.15975123405456543
+          },
+          "decidebench/ticket_triage": {
+            "n": 50,
+            "accuracy": 0.44,
+            "nll": 10.1508492489984,
+            "top_label_ece_10_equal_width_bins": 0.5662288343906403
+          },
+          "belebele/reading_comprehension": {
+            "n": 128,
+            "accuracy": 0.9765625,
+            "nll": 0.14041621131489085,
+            "top_label_ece_10_equal_width_bins": 0.022684913594275713
+          }
+        },
+        "by_language": {
+          "en->en": {
+            "n": 482,
+            "accuracy": 0.6141078838174274,
+            "nll": 5.9983375663422525,
+            "top_label_ece_10_equal_width_bins": 0.37269253812390246
+          },
+          "en->zh": {
+            "n": 32,
+            "accuracy": 1.0,
+            "nll": 0.00020323440366370115,
+            "top_label_ece_10_equal_width_bins": 0.0002028346061706543
+          },
+          "zh->en": {
+            "n": 32,
+            "accuracy": 0.96875,
+            "nll": 0.23150952395495122,
+            "top_label_ece_10_equal_width_bins": 0.030225440859794617
+          },
+          "zh->zh": {
+            "n": 32,
+            "accuracy": 1.0,
+            "nll": 0.00014024948247680355,
+            "top_label_ece_10_equal_width_bins": 0.0001399889588356018
+          }
+        },
+        "latency_single": {
+          "n": 578,
+          "p50_ms": 222.63609749998636,
+          "p95_ms": 467.02762765002313,
+          "mean_ms": 256.581041366781
+        },
+        "peak_vram_mb": 7805.21240234375,
+        "permutation": {
+          "n": 100,
+          "order_flip_rate": 0.17,
+          "mean_tv_distance": 0.17440173961290587
+        },
+        "latency_multi_q8": {
+          "n": 8,
+          "p50_ms": 968.5864770000023,
+          "p95_ms": 1231.6963939500083,
+          "mean_ms": 1020.8453462500131
+        }
+      },
+      "error": null
+    },
+    "gliner2.5-decide": {
+      "report": {
+        "overall": {
+          "n": 500,
+          "accuracy": 0.338,
+          "nll": 1.6810814760760011,
+          "multiclass_brier_sum": 0.8250766723992607,
+          "top_label_ece_10_equal_width_bins": 0.2522531189569593,
+          "bin_counts": {
+            "0": 0,
+            "1": 4,
+            "2": 25,
+            "3": 66,
+            "4": 100,
+            "5": 102,
+            "6": 55,
+            "7": 77,
+            "8": 28,
+            "9": 43
+          },
+          "selective_accuracy": {
+            "0.8": {
+              "n": 71,
+              "coverage": 0.142,
+              "accuracy": 0.647887323943662
+            },
+            "0.85": {
+              "n": 54,
+              "coverage": 0.108,
+              "accuracy": 0.7037037037037037
+            },
+            "0.9": {
+              "n": 43,
+              "coverage": 0.086,
+              "accuracy": 0.6744186046511628
+            },
+            "0.95": {
+              "n": 31,
+              "coverage": 0.062,
+              "accuracy": 0.6451612903225806
+            }
+          }
+        },
+        "skipped": 78,
+        "pair": {
+          "pairs": 188,
+          "pair_accuracy": 0.09574468085106383
+        },
+        "by_benchmark": {
+          "decidebench": {
+            "n": 376,
+            "accuracy": 0.3351063829787234,
+            "nll": 1.6097619714136338,
+            "top_label_ece_10_equal_width_bins": 0.23971886665741027
+          },
+          "belebele": {
+            "n": 124,
+            "accuracy": 0.3467741935483871,
+            "nll": 1.897340619245756,
+            "top_label_ece_10_equal_width_bins": 0.2902602065749466
+          }
+        },
+        "by_task_family": {
+          "decidebench/action_review": {
+            "n": 50,
+            "accuracy": 0.28,
+            "nll": 1.5637383027738962,
+            "top_label_ece_10_equal_width_bins": 0.4340286200061807
+          },
+          "decidebench/agent_routing": {
+            "n": 50,
+            "accuracy": 0.36,
+            "nll": 1.8192383148505695,
+            "top_label_ece_10_equal_width_bins": 0.13442691395986286
+          },
+          "decidebench/claim_support": {
+            "n": 50,
+            "accuracy": 0.14,
+            "nll": 1.3632621387644586,
+            "top_label_ece_10_equal_width_bins": 0.4232597915153192
+          },
+          "decidebench/content_moderation": {
+            "n": 38,
+            "accuracy": 0.3157894736842105,
+            "nll": 1.7986434488221226,
+            "top_label_ece_10_equal_width_bins": 0.18892985800831347
+          },
+          "decidebench/email_triage": {
+            "n": 24,
+            "accuracy": 0.2916666666666667,
+            "nll": 1.4677817739943657,
+            "top_label_ece_10_equal_width_bins": 0.15789874000509255
+          },
+          "decidebench/returns_policy": {
+            "n": 50,
+            "accuracy": 0.18,
+            "nll": 2.3170150668725333,
+            "top_label_ece_10_equal_width_bins": 0.4055247918087809
+          },
+          "decidebench/rollout_gate": {
+            "n": 50,
+            "accuracy": 0.3,
+            "nll": 1.791989311070439,
+            "top_label_ece_10_equal_width_bins": 0.3000582682523325
+          },
+          "decidebench/support_intent": {
+            "n": 40,
+            "accuracy": 0.85,
+            "nll": 0.5955714657568475,
+            "top_label_ece_10_equal_width_bins": 0.1408209247046877
+          },
+          "decidebench/ticket_triage": {
+            "n": 24,
+            "accuracy": 0.4166666666666667,
+            "nll": 1.462928011398006,
+            "top_label_ece_10_equal_width_bins": 0.13192284718080183
+          },
+          "belebele/reading_comprehension": {
+            "n": 124,
+            "accuracy": 0.3467741935483871,
+            "nll": 1.897340619245756,
+            "top_label_ece_10_equal_width_bins": 0.2902602065749466
+          }
+        },
+        "by_language": {
+          "en->en": {
+            "n": 407,
+            "accuracy": 0.3464373464373464,
+            "nll": 1.6161130416371825,
+            "top_label_ece_10_equal_width_bins": 0.23471874349433952
+          },
+          "en->zh": {
+            "n": 31,
+            "accuracy": 0.2903225806451613,
+            "nll": 1.5209666832636948,
+            "top_label_ece_10_equal_width_bins": 0.25914341598216145
+          },
+          "zh->en": {
+            "n": 31,
+            "accuracy": 0.25806451612903225,
+            "nll": 2.4632733514499456,
+            "top_label_ece_10_equal_width_bins": 0.4221937182571878
+          },
+          "zh->zh": {
+            "n": 31,
+            "accuracy": 0.3548387096774194,
+            "nll": 1.9119770650175483,
+            "top_label_ece_10_equal_width_bins": 0.40332070332569053
+          }
+        },
+        "latency_single": {
+          "n": 500,
+          "p50_ms": 156.35796349999964,
+          "p95_ms": 375.60304684999437,
+          "mean_ms": 183.08383870199907
+        },
+        "peak_vram_mb": 2242.0224609375,
+        "permutation": {
+          "n": 85,
+          "order_flip_rate": 0.1411764705882353,
+          "mean_tv_distance": 0.08786076051205442
+        },
+        "latency_multi_q8": {
+          "n": 4,
+          "p50_ms": 608.8048585000365,
+          "p95_ms": 856.1840386000596,
+          "mean_ms": 648.5432922500252
+        }
+      },
+      "error": null
+    },
+    "gliner2.5-multi-decide": {
+      "report": {
+        "overall": {
+          "n": 500,
+          "accuracy": 0.378,
+          "nll": 1.6626288607006101,
+          "multiclass_brier_sum": 0.8042362043309611,
+          "top_label_ece_10_equal_width_bins": 0.17763203164405394,
+          "bin_counts": {
+            "0": 0,
+            "1": 10,
+            "2": 24,
+            "3": 100,
+            "4": 146,
+            "5": 63,
+            "6": 51,
+            "7": 36,
+            "8": 25,
+            "9": 45
+          },
+          "selective_accuracy": {
+            "0.8": {
+              "n": 70,
+              "coverage": 0.14,
+              "accuracy": 0.5428571428571428
+            },
+            "0.85": {
+              "n": 52,
+              "coverage": 0.104,
+              "accuracy": 0.5192307692307693
+            },
+            "0.9": {
+              "n": 45,
+              "coverage": 0.09,
+              "accuracy": 0.5333333333333333
+            },
+            "0.95": {
+              "n": 32,
+              "coverage": 0.064,
+              "accuracy": 0.46875
+            }
+          }
+        },
+        "skipped": 78,
+        "pair": {
+          "pairs": 188,
+          "pair_accuracy": 0.0797872340425532
+        },
+        "by_benchmark": {
+          "decidebench": {
+            "n": 376,
+            "accuracy": 0.3829787234042553,
+            "nll": 1.4709020568409874,
+            "top_label_ece_10_equal_width_bins": 0.12158646180516705
+          },
+          "belebele": {
+            "n": 124,
+            "accuracy": 0.3629032258064516,
+            "nll": 2.243994007887846,
+            "top_label_ece_10_equal_width_bins": 0.35812232252177306
+          }
+        },
+        "by_task_family": {
+          "decidebench/action_review": {
+            "n": 50,
+            "accuracy": 0.38,
+            "nll": 1.1750004622699721,
+            "top_label_ece_10_equal_width_bins": 0.09657619422303722
+          },
+          "decidebench/agent_routing": {
+            "n": 50,
+            "accuracy": 0.38,
+            "nll": 1.7666097227952635,
+            "top_label_ece_10_equal_width_bins": 0.12015349293647627
+          },
+          "decidebench/claim_support": {
+            "n": 50,
+            "accuracy": 0.48,
+            "nll": 1.12070788238223,
+            "top_label_ece_10_equal_width_bins": 0.017676852596372326
+          },
+          "decidebench/content_moderation": {
+            "n": 38,
+            "accuracy": 0.34210526315789475,
+            "nll": 1.6733075514825841,
+            "top_label_ece_10_equal_width_bins": 0.3194871543478731
+          },
+          "decidebench/email_triage": {
+            "n": 24,
+            "accuracy": 0.2916666666666667,
+            "nll": 1.6118913496534433,
+            "top_label_ece_10_equal_width_bins": 0.30451936087358183
+          },
+          "decidebench/returns_policy": {
+            "n": 50,
+            "accuracy": 0.24,
+            "nll": 1.693613841465416,
+            "top_label_ece_10_equal_width_bins": 0.2148670320998201
+          },
+          "decidebench/rollout_gate": {
+            "n": 50,
+            "accuracy": 0.24,
+            "nll": 1.9749308150678118,
+            "top_label_ece_10_equal_width_bins": 0.3247499692369169
+          },
+          "decidebench/support_intent": {
+            "n": 40,
+            "accuracy": 0.75,
+            "nll": 0.7588866941520569,
+            "top_label_ece_10_equal_width_bins": 0.11054101030583434
+          },
+          "decidebench/ticket_triage": {
+            "n": 24,
+            "accuracy": 0.3333333333333333,
+            "nll": 1.4120620857947337,
+            "top_label_ece_10_equal_width_bins": 0.056829125426691274
+          },
+          "belebele/reading_comprehension": {
+            "n": 124,
+            "accuracy": 0.3629032258064516,
+            "nll": 2.243994007887846,
+            "top_label_ece_10_equal_width_bins": 0.35812232252177306
+          }
+        },
+        "by_language": {
+          "en->en": {
+            "n": 407,
+            "accuracy": 0.3832923832923833,
+            "nll": 1.5180933592098051,
+            "top_label_ece_10_equal_width_bins": 0.13754537988928647
+          },
+          "en->zh": {
+            "n": 31,
+            "accuracy": 0.3548387096774194,
+            "nll": 2.2611442151178105,
+            "top_label_ece_10_equal_width_bins": 0.36104479854267185
+          },
+          "zh->en": {
+            "n": 31,
+            "accuracy": 0.3225806451612903,
+            "nll": 2.4684723400182484,
+            "top_label_ece_10_equal_width_bins": 0.44716861623931836
+          },
+          "zh->zh": {
+            "n": 31,
+            "accuracy": 0.3870967741935484,
+            "nll": 2.155881288474057,
+            "top_label_ece_10_equal_width_bins": 0.3944293943428054
+          }
+        },
+        "latency_single": {
+          "n": 500,
+          "p50_ms": 61.18481599997949,
+          "p95_ms": 182.8391154500309,
+          "mean_ms": 80.36885582399987
+        },
+        "peak_vram_mb": 1526.61474609375,
+        "permutation": {
+          "n": 85,
+          "order_flip_rate": 0.1411764705882353,
+          "mean_tv_distance": 0.06563547155056275
+        },
+        "latency_multi_q8": {
+          "n": 4,
+          "p50_ms": 221.79929750006977,
+          "p95_ms": 239.36268824997455,
+          "mean_ms": 219.92181750005102
+        }
+      },
+      "error": null
+    },
+    "kev-4b": {
+      "report": null,
+      "error": "RuntimeError: kev server exited:   File \"/usr/local/lib/python3.13/dist-packages/peft/config.py\", line 30, in <module>\n    from .utils import CONFIG_NAME, PeftType, TaskType\n  File \"/usr/local/lib/python3.13/dist-packages/peft/utils/__init__.py\", line 15, in <module>\n    from .constants import ALLOWED_COMPUTE_DTYPES, UPCAST_DTYPES\n  File \"/usr/local/lib/python3.13/dist-packages/peft/utils/constants.py\", line 16, in <module>\n    from transformers import BloomPreTrainedModel\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/import_utils.py\", line 2701, in __getattr__\n    raise ModuleNotFoundError(import_error_message) from e\nModuleNotFoundError: Could not import module 'BloomPreTrainedModel'. Are this object's requirements defined correctly? Set the logging verbosity to DEBUG for the original import error.\n"
+    }
+  }
+}

@@ -1,10 +1,10 @@
 {
-  "note": "Real demo screenshots; frozen performance chart; no scoring or benchmark changes.",
+  "note": "Real demo screenshots (Qwen3-4B-Instruct-2507 CUDA FP16 in kv-debias+dyncal mode); frozen performance chart.",
   "images": {
-    "demo-en.png": "89d646e6b2f0c7b8208761331e3d69515ee3af0a9098d2309779c0aafc14d0a5",
+    "demo-en.png": "fc5e73717847b13caf92579eadb296e5cdf3a18085fb5bca79b8cf9811fdbf23",
     "performance-zh.png": "ffb1ce3245b5779a21ea4df7557e32addbce4ab7b111e1585c599d115d041535",
     "performance-en.png": "6b8c458d07f72270a7cc448061ad0dc7bdb26892c91cbbbbf1c902254d181632",
-    "demo-zh.png": "2583924b514312c6aa0e6e8e929b987961fafe6e10eb918b071e5b253ca6597c"
+    "demo-zh.png": "da55e398809528cf21f6d72f5dcccef0897c0bc99658037ad4eec6656c9153be"
   },
-  "source_capture_sha256": "5ed749c0bce6a81608a8121b940a3a7e6425f3a73bd383334d4e1ab8c0a5b96f"
+  "source_capture_sha256": "23b84995841bf4ee4171d0a4e963d3a7c40bad04d7cdc5292f1c3694a5dfa5dd"
 }

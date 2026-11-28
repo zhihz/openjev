@@ -39,9 +39,9 @@ if __name__ == '__main__':
         if OUT.exists():
             raise SystemExit('Output already exists. Review and move it before rebuilding.')
         paths=[ROOT/name for name in DOCS]
-        for folder in ['decisionmaking','scripts','tests','web','release','docs']:
+        for folder in ['decisionmaking','eval','scripts','tests','web','release','docs','reports']:
             paths.extend(p for p in (ROOT/folder).rglob('*') if p.is_file()
-                         and '__pycache__' not in p.parts and (p.name == 'LICENSE' or p.suffix in {'.py','.sh','.js','.css','.html','.md','.json','.png','.cjs'}))
+                         and '__pycache__' not in p.parts and (p.name == 'LICENSE' or p.suffix in {'.py','.sh','.js','.css','.html','.md','.json','.png','.svg','.cjs'}))
         for source in paths:
             destination=OUT/source.relative_to(ROOT)
             destination.parent.mkdir(parents=True,exist_ok=True)

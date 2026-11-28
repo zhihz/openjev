@@ -9,6 +9,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
+from .modes import DEFAULT_MODE, SUPPORTED_CALIBRATION_MODES, SUPPORTED_MODES
 from .schema import DecisionRequest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -78,7 +79,10 @@ def status():
         return {"ready": True, "error": None, "status": "instruction_baseline",
                 "device": str(runtime.device), "scope": "Frozen general instruction baseline, not shared-state",
                 "engine": "MLX 8-bit" if hasattr(runtime, "runtime_dtype") else "PyTorch",
-                "model_repo": runtime.assets["model_repo"]}
+                "model_repo": runtime.assets["model_repo"],
+                "supported_modes": list(SUPPORTED_MODES),
+                "supported_calibration_modes": dict(SUPPORTED_CALIBRATION_MODES),
+                "default_mode": DEFAULT_MODE}
     return {"ready": runtime is not None, "error": startup_error,
             "status": runtime.metadata["status"] if runtime else "checkpoint_required",
             "device": str(runtime.encoder.device) if runtime else None,
@@ -109,7 +113,10 @@ def report():
                 "protocol": runtime.protocol, "protocol_sha256": runtime.protocol_sha256,
                 "dtype": runtime_precision(),
                 "project_training": False, "artifact_sha256": runtime.assets.get("artifact_sha256"),
-                "backend": getattr(runtime, "evaluation_backend", "instruction")}
+                "backend": getattr(runtime, "evaluation_backend", "instruction"),
+                "supported_modes": list(SUPPORTED_MODES),
+                "supported_calibration_modes": dict(SUPPORTED_CALIBRATION_MODES),
+                "default_mode": DEFAULT_MODE}
     return runtime.metadata
 
 
@@ -146,6 +153,8 @@ def evaluation_evidence(suite_path, report_pattern):
 def decide(request: DecisionRequest):
     if runtime is None:
         raise HTTPException(503, "No model loaded. Check the configured model assets or checkpoint.")
+    if not hasattr(runtime, "protocol_sha256") and request.mode != "base":
+        raise HTTPException(422, "Only 'base' mode is supported by the legacy checkpoint backend.")
     received = time.perf_counter()
     with lock:
         acquired = time.perf_counter()

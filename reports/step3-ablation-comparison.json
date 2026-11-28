@@ -1,0 +1,1296 @@
+{
+  "data": {
+    "decidebench": {
+      "n": 450
+    },
+    "s1mb": {
+      "n": 200
+    },
+    "belebele": {
+      "n": 128
+    }
+  },
+  "models": {
+    "openjev-base": {
+      "report": {
+        "overall": {
+          "n": 772,
+          "accuracy": 0.6930051813471503,
+          "nll": 4.551748933228699,
+          "multiclass_brier_sum": 0.5979067136704048,
+          "top_label_ece_10_equal_width_bins": 0.2938616020228579,
+          "bin_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 8,
+            "6": 4,
+            "7": 9,
+            "8": 14,
+            "9": 736
+          },
+          "selective_accuracy": {
+            "0.8": {
+              "n": 750,
+              "coverage": 0.9715025906735751,
+              "accuracy": 0.6986666666666667
+            },
+            "0.85": {
+              "n": 747,
+              "coverage": 0.9676165803108808,
+              "accuracy": 0.7014725568942436
+            },
+            "0.9": {
+              "n": 736,
+              "coverage": 0.9533678756476683,
+              "accuracy": 0.7051630434782609
+            },
+            "0.95": {
+              "n": 726,
+              "coverage": 0.9404145077720207,
+              "accuracy": 0.7107438016528925
+            }
+          }
+        },
+        "skipped": 6,
+        "pair": {
+          "pairs": 225,
+          "pair_accuracy": 0.3022222222222222
+        },
+        "by_benchmark": {
+          "decidebench": {
+            "n": 450,
+            "accuracy": 0.5911111111111111,
+            "nll": 6.401432729287944,
+            "top_label_ece_10_equal_width_bins": 0.3948675070868598
+          },
+          "s1mb": {
+            "n": 194,
+            "accuracy": 0.7422680412371134,
+            "nll": 3.1718153259003823,
+            "top_label_ece_10_equal_width_bins": 0.24524933038298616
+          },
+          "belebele": {
+            "n": 128,
+            "accuracy": 0.9765625,
+            "nll": 0.14041621131489085,
+            "top_label_ece_10_equal_width_bins": 0.022684913594275713
+          }
+        },
+        "by_task_family": {
+          "decidebench/action_review": {
+            "n": 50,
+            "accuracy": 0.7,
+            "nll": 4.098491609753227,
+            "top_label_ece_10_equal_width_bins": 0.31049534797668454
+          },
+          "decidebench/agent_routing": {
+            "n": 50,
+            "accuracy": 0.7,
+            "nll": 5.576745527903935,
+            "top_label_ece_10_equal_width_bins": 0.29690955638885497
+          },
+          "decidebench/claim_support": {
+            "n": 50,
+            "accuracy": 0.6,
+            "nll": 4.1052751940428776,
+            "top_label_ece_10_equal_width_bins": 0.3763786458969116
+          },
+          "decidebench/content_moderation": {
+            "n": 50,
+            "accuracy": 0.52,
+            "nll": 7.634990077359166,
+            "top_label_ece_10_equal_width_bins": 0.4630346488952637
+          },
+          "decidebench/email_triage": {
+            "n": 50,
+            "accuracy": 0.66,
+            "nll": 6.121586989616182,
+            "top_label_ece_10_equal_width_bins": 0.33619220495224
+          },
+          "decidebench/returns_policy": {
+            "n": 50,
+            "accuracy": 0.64,
+            "nll": 4.499362062889872,
+            "top_label_ece_10_equal_width_bins": 0.32806084752082826
+          },
+          "decidebench/rollout_gate": {
+            "n": 50,
+            "accuracy": 0.22,
+            "nll": 11.938853415324358,
+            "top_label_ece_10_equal_width_bins": 0.7795850539207458
+          },
+          "decidebench/support_intent": {
+            "n": 50,
+            "accuracy": 0.84,
+            "nll": 3.4867404377034505,
+            "top_label_ece_10_equal_width_bins": 0.15975123405456543
+          },
+          "decidebench/ticket_triage": {
+            "n": 50,
+            "accuracy": 0.44,
+            "nll": 10.1508492489984,
+            "top_label_ece_10_equal_width_bins": 0.5662288343906403
+          },
+          "s1mb/ethics": {
+            "n": 40,
+            "accuracy": 0.65,
+            "nll": 3.4599923903072516,
+            "top_label_ece_10_equal_width_bins": 0.306931859254837
+          },
+          "s1mb/laya__ag_news": {
+            "n": 40,
+            "accuracy": 0.8,
+            "nll": 3.763465480159353,
+            "top_label_ece_10_equal_width_bins": 0.19957797229290009
+          },
+          "s1mb/laya__enron_spam": {
+            "n": 40,
+            "accuracy": 0.95,
+            "nll": 0.31131511258013866,
+            "top_label_ece_10_equal_width_bins": 0.04962371438741684
+          },
+          "s1mb/laya__typed_decisions": {
+            "n": 40,
+            "accuracy": 0.35,
+            "nll": 7.848531347570105,
+            "top_label_ece_10_equal_width_bins": 0.633325706422329
+          },
+          "s1mb/contract_nli": {
+            "n": 34,
+            "accuracy": 1.0,
+            "nll": 0.0,
+            "top_label_ece_10_equal_width_bins": 0.0
+          },
+          "belebele/reading_comprehension": {
+            "n": 128,
+            "accuracy": 0.9765625,
+            "nll": 0.14041621131489085,
+            "top_label_ece_10_equal_width_bins": 0.022684913594275713
+          }
+        },
+        "by_language": {
+          "en->en": {
+            "n": 676,
+            "accuracy": 0.650887573964497,
+            "nll": 5.18717585828645,
+            "top_label_ece_10_equal_width_bins": 0.33417886539676483
+          },
+          "en->zh": {
+            "n": 32,
+            "accuracy": 1.0,
+            "nll": 0.00020323440366370115,
+            "top_label_ece_10_equal_width_bins": 0.0002028346061706543
+          },
+          "zh->en": {
+            "n": 32,
+            "accuracy": 0.96875,
+            "nll": 0.23150952395495122,
+            "top_label_ece_10_equal_width_bins": 0.030225440859794617
+          },
+          "zh->zh": {
+            "n": 32,
+            "accuracy": 1.0,
+            "nll": 0.00014024948247680355,
+            "top_label_ece_10_equal_width_bins": 0.0001399889588356018
+          }
+        },
+        "latency_single": {
+          "n": 772,
+          "p50_ms": 204.96469500000103,
+          "p95_ms": 539.6788162500227,
+          "mean_ms": 283.35266714766834
+        },
+        "peak_vram_mb": 8004.3505859375,
+        "permutation": {
+          "n": 99,
+          "order_flip_rate": 0.1414141414141414,
+          "mean_tv_distance": 0.15795208459356735
+        },
+        "latency_multi_q8": {
+          "n": 8,
+          "p50_ms": 1116.8818255000588,
+          "p95_ms": 1359.8792841999682,
+          "mean_ms": 1148.9479267500114
+        }
+      },
+      "error": null
+    },
+    "openjev-kv-debias": {
+      "report": {
+        "overall": {
+          "n": 772,
+          "accuracy": 0.7098445595854922,
+          "nll": 3.9296655084784984,
+          "multiclass_brier_sum": 0.5560847009343599,
+          "top_label_ece_10_equal_width_bins": 0.2665212680316913,
+          "bin_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 13,
+            "6": 15,
+            "7": 11,
+            "8": 13,
+            "9": 720
+          },
+          "selective_accuracy": {
+            "0.8": {
+              "n": 733,
+              "coverage": 0.9494818652849741,
+              "accuracy": 0.7189631650750341
+            },
+            "0.85": {
+              "n": 725,
+              "coverage": 0.939119170984456,
+              "accuracy": 0.7213793103448276
+            },
+            "0.9": {
+              "n": 720,
+              "coverage": 0.9326424870466321,
+              "accuracy": 0.7208333333333333
+            },
+            "0.95": {
+              "n": 699,
+              "coverage": 0.905440414507772,
+              "accuracy": 0.7310443490701002
+            }
+          }
+        },
+        "skipped": 6,
+        "pair": {
+          "pairs": 225,
+          "pair_accuracy": 0.3111111111111111
+        },
+        "by_benchmark": {
+          "decidebench": {
+            "n": 450,
+            "accuracy": 0.6044444444444445,
+            "nll": 5.684776313664141,
+            "top_label_ece_10_equal_width_bins": 0.368599927738935
+          },
+          "s1mb": {
+            "n": 194,
+            "accuracy": 0.7783505154639175,
+            "nll": 2.3953601869034973,
+            "top_label_ece_10_equal_width_bins": 0.19755648537160758
+          },
+          "belebele": {
+            "n": 128,
+            "accuracy": 0.9765625,
+            "nll": 0.08478558700974517,
+            "top_label_ece_10_equal_width_bins": 0.020187735985408538
+          }
+        },
+        "by_task_family": {
+          "decidebench/action_review": {
+            "n": 50,
+            "accuracy": 0.68,
+            "nll": 2.858260860670474,
+            "top_label_ece_10_equal_width_bins": 0.26505299583864184
+          },
+          "decidebench/agent_routing": {
+            "n": 50,
+            "accuracy": 0.7,
+            "nll": 5.373231751343755,
+            "top_label_ece_10_equal_width_bins": 0.2977181982507474
+          },
+          "decidebench/claim_support": {
+            "n": 50,
+            "accuracy": 0.7,
+            "nll": 4.087465898574567,
+            "top_label_ece_10_equal_width_bins": 0.3010717342986719
+          },
+          "decidebench/content_moderation": {
+            "n": 50,
+            "accuracy": 0.46,
+            "nll": 8.118874239646107,
+            "top_label_ece_10_equal_width_bins": 0.5342795367656844
+          },
+          "decidebench/email_triage": {
+            "n": 50,
+            "accuracy": 0.64,
+            "nll": 5.53998365359776,
+            "top_label_ece_10_equal_width_bins": 0.3477477467849221
+          },
+          "decidebench/returns_policy": {
+            "n": 50,
+            "accuracy": 0.68,
+            "nll": 4.546662863127274,
+            "top_label_ece_10_equal_width_bins": 0.3103243729288971
+          },
+          "decidebench/rollout_gate": {
+            "n": 50,
+            "accuracy": 0.22,
+            "nll": 8.961638567760142,
+            "top_label_ece_10_equal_width_bins": 0.7617944839825799
+          },
+          "decidebench/support_intent": {
+            "n": 50,
+            "accuracy": 0.82,
+            "nll": 3.588013852029691,
+            "top_label_ece_10_equal_width_bins": 0.17169756473208816
+          },
+          "decidebench/ticket_triage": {
+            "n": 50,
+            "accuracy": 0.54,
+            "nll": 8.088855136227492,
+            "top_label_ece_10_equal_width_bins": 0.4535021433169017
+          },
+          "s1mb/ethics": {
+            "n": 40,
+            "accuracy": 0.675,
+            "nll": 2.8745544469880904,
+            "top_label_ece_10_equal_width_bins": 0.2655585479976153
+          },
+          "s1mb/laya__ag_news": {
+            "n": 40,
+            "accuracy": 0.875,
+            "nll": 2.3828678182980942,
+            "top_label_ece_10_equal_width_bins": 0.1288258203743089
+          },
+          "s1mb/laya__enron_spam": {
+            "n": 40,
+            "accuracy": 0.95,
+            "nll": 0.46213075810083587,
+            "top_label_ece_10_equal_width_bins": 0.04920975196349425
+          },
+          "s1mb/laya__typed_decisions": {
+            "n": 40,
+            "accuracy": 0.425,
+            "nll": 5.897943883080396,
+            "top_label_ece_10_equal_width_bins": 0.536146210475154
+          },
+          "s1mb/contract_nli": {
+            "n": 34,
+            "accuracy": 1.0,
+            "nll": 1.710140525943376e-11,
+            "top_label_ece_10_equal_width_bins": 1.7101405259221364e-11
+          },
+          "belebele/reading_comprehension": {
+            "n": 128,
+            "accuracy": 0.9765625,
+            "nll": 0.08478558700974517,
+            "top_label_ece_10_equal_width_bins": 0.020187735985408538
+          }
+        },
+        "by_language": {
+          "en->en": {
+            "n": 676,
+            "accuracy": 0.6715976331360947,
+            "nll": 4.480878802847206,
+            "top_label_ece_10_equal_width_bins": 0.3017854563468072
+          },
+          "en->zh": {
+            "n": 32,
+            "accuracy": 1.0,
+            "nll": 0.000336095354172829,
+            "top_label_ece_10_equal_width_bins": 0.00033433944759675427
+          },
+          "zh->en": {
+            "n": 32,
+            "accuracy": 0.96875,
+            "nll": 0.05284794071605307,
+            "top_label_ece_10_equal_width_bins": 0.025471195714970137
+          },
+          "zh->zh": {
+            "n": 32,
+            "accuracy": 0.96875,
+            "nll": 0.09143164582623005,
+            "top_label_ece_10_equal_width_bins": 0.02953514915581776
+          }
+        },
+        "latency_single": {
+          "n": 772,
+          "p50_ms": 437.0694914999831,
+          "p95_ms": 772.5590341499573,
+          "mean_ms": 495.28504229662923
+        },
+        "peak_vram_mb": 8499.20849609375,
+        "permutation": {
+          "n": 99,
+          "order_flip_rate": 0.1111111111111111,
+          "mean_tv_distance": 0.10755196794098797
+        },
+        "latency_multi_q8": {
+          "n": 8,
+          "p50_ms": 791.7172759999858,
+          "p95_ms": 832.1102023500998,
+          "mean_ms": 799.1366865000202
+        }
+      },
+      "error": null
+    },
+    "openjev-kv-debias+tempcal": {
+      "report": {
+        "overall": {
+          "n": 772,
+          "accuracy": 0.7098445595854922,
+          "nll": 0.8139816421568649,
+          "multiclass_brier_sum": 0.4148041172962248,
+          "top_label_ece_10_equal_width_bins": 0.04635398628741187,
+          "bin_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 4,
+            "3": 31,
+            "4": 63,
+            "5": 98,
+            "6": 92,
+            "7": 159,
+            "8": 240,
+            "9": 85
+          },
+          "selective_accuracy": {
+            "0.8": {
+              "n": 325,
+              "coverage": 0.4209844559585492,
+              "accuracy": 0.9015384615384615
+            },
+            "0.85": {
+              "n": 247,
+              "coverage": 0.31994818652849744,
+              "accuracy": 0.9230769230769231
+            },
+            "0.9": {
+              "n": 85,
+              "coverage": 0.11010362694300518,
+              "accuracy": 0.9764705882352941
+            },
+            "0.95": {
+              "n": 27,
+              "coverage": 0.034974093264248704,
+              "accuracy": 0.9629629629629629
+            }
+          }
+        },
+        "skipped": 6,
+        "pair": {
+          "pairs": 225,
+          "pair_accuracy": 0.3111111111111111
+        },
+        "by_benchmark": {
+          "decidebench": {
+            "n": 450,
+            "accuracy": 0.6044444444444445,
+            "nll": 1.0979888116714438,
+            "top_label_ece_10_equal_width_bins": 0.07935609785125561
+          },
+          "s1mb": {
+            "n": 194,
+            "accuracy": 0.7783505154639175,
+            "nll": 0.5333547103110877,
+            "top_label_ece_10_equal_width_bins": 0.07843257231333904
+          },
+          "belebele": {
+            "n": 128,
+            "accuracy": 0.9765625,
+            "nll": 0.24084413041093403,
+            "top_label_ece_10_equal_width_bins": 0.17790103185483844
+          }
+        },
+        "by_task_family": {
+          "decidebench/action_review": {
+            "n": 50,
+            "accuracy": 0.68,
+            "nll": 0.7763576537350416,
+            "top_label_ece_10_equal_width_bins": 0.12448761083201357
+          },
+          "decidebench/agent_routing": {
+            "n": 50,
+            "accuracy": 0.7,
+            "nll": 0.9942734116187876,
+            "top_label_ece_10_equal_width_bins": 0.09491406054198721
+          },
+          "decidebench/claim_support": {
+            "n": 50,
+            "accuracy": 0.7,
+            "nll": 0.8803599728395625,
+            "top_label_ece_10_equal_width_bins": 0.18922560933100094
+          },
+          "decidebench/content_moderation": {
+            "n": 50,
+            "accuracy": 0.46,
+            "nll": 1.3070476723469888,
+            "top_label_ece_10_equal_width_bins": 0.25812769099267624
+          },
+          "decidebench/email_triage": {
+            "n": 50,
+            "accuracy": 0.64,
+            "nll": 1.1856386193563762,
+            "top_label_ece_10_equal_width_bins": 0.11872784433252169
+          },
+          "decidebench/returns_policy": {
+            "n": 50,
+            "accuracy": 0.68,
+            "nll": 0.9529714112484535,
+            "top_label_ece_10_equal_width_bins": 0.08932856945617453
+          },
+          "decidebench/rollout_gate": {
+            "n": 50,
+            "accuracy": 0.22,
+            "nll": 1.70530933041357,
+            "top_label_ece_10_equal_width_bins": 0.3159904448644909
+          },
+          "decidebench/support_intent": {
+            "n": 50,
+            "accuracy": 0.82,
+            "nll": 0.6927140458328229,
+            "top_label_ece_10_equal_width_bins": 0.11490931841760772
+          },
+          "decidebench/ticket_triage": {
+            "n": 50,
+            "accuracy": 0.54,
+            "nll": 1.3872271876513915,
+            "top_label_ece_10_equal_width_bins": 0.12389282245313271
+          },
+          "s1mb/ethics": {
+            "n": 40,
+            "accuracy": 0.675,
+            "nll": 0.6767457622250713,
+            "top_label_ece_10_equal_width_bins": 0.13610223758535947
+          },
+          "s1mb/laya__ag_news": {
+            "n": 40,
+            "accuracy": 0.875,
+            "nll": 0.48083024465260304,
+            "top_label_ece_10_equal_width_bins": 0.08921785147274146
+          },
+          "s1mb/laya__enron_spam": {
+            "n": 40,
+            "accuracy": 0.95,
+            "nll": 0.13290426036707442,
+            "top_label_ece_10_equal_width_bins": 0.09727698939489023
+          },
+          "s1mb/laya__typed_decisions": {
+            "n": 40,
+            "accuracy": 0.425,
+            "nll": 1.2171025656832986,
+            "top_label_ece_10_equal_width_bins": 0.3140217086107252
+          },
+          "s1mb/contract_nli": {
+            "n": 34,
+            "accuracy": 1.0,
+            "nll": 0.09316177891850322,
+            "top_label_ece_10_equal_width_bins": 0.08893386253183314
+          },
+          "belebele/reading_comprehension": {
+            "n": 128,
+            "accuracy": 0.9765625,
+            "nll": 0.24084413041093403,
+            "top_label_ece_10_equal_width_bins": 0.17790103185483844
+          }
+        },
+        "by_language": {
+          "en->en": {
+            "n": 676,
+            "accuracy": 0.6715976331360947,
+            "nll": 0.8948692053403499,
+            "top_label_ece_10_equal_width_bins": 0.06456701818366979
+          },
+          "en->zh": {
+            "n": 32,
+            "accuracy": 1.0,
+            "nll": 0.2383059553626585,
+            "top_label_ece_10_equal_width_bins": 0.20169927365085866
+          },
+          "zh->en": {
+            "n": 32,
+            "accuracy": 0.96875,
+            "nll": 0.23660871800021496,
+            "top_label_ece_10_equal_width_bins": 0.18695463008922245
+          },
+          "zh->zh": {
+            "n": 32,
+            "accuracy": 0.96875,
+            "nll": 0.2582804808566026,
+            "top_label_ece_10_equal_width_bins": 0.174911284860883
+          }
+        },
+        "latency_single": {
+          "n": 772,
+          "p50_ms": 437.91836396630447,
+          "p95_ms": 773.4079066162786,
+          "mean_ms": 496.1339147629506
+        },
+        "peak_vram_mb": 8499.20849609375,
+        "permutation": {
+          "n": 99,
+          "order_flip_rate": 0.1111111111111111,
+          "mean_tv_distance": 0.09469102323055623
+        },
+        "latency_multi_q8": {
+          "n": 8,
+          "p50_ms": 791.7172759999858,
+          "p95_ms": 832.1102023500998,
+          "mean_ms": 799.1366865000202
+        },
+        "calibration": {
+          "mean_temperature": 8.557190772205207,
+          "std_temperature": 0.10983952064639245,
+          "min_temperature": 8.343217031005407,
+          "max_temperature": 8.640252178319653,
+          "elapsed_ms": 655.3295440000966,
+          "n_splits": 5,
+          "n_groups": 451
+        }
+      },
+      "error": null
+    },
+    "openjev-kv-debias+dyncal": {
+      "report": {
+        "overall": {
+          "n": 772,
+          "accuracy": 0.7098445595854922,
+          "nll": 0.7980883533489403,
+          "multiclass_brier_sum": 0.40525930456871184,
+          "top_label_ece_10_equal_width_bins": 0.034374322390430534,
+          "bin_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 3,
+            "3": 38,
+            "4": 105,
+            "5": 85,
+            "6": 78,
+            "7": 129,
+            "8": 157,
+            "9": 177
+          },
+          "selective_accuracy": {
+            "0.8": {
+              "n": 334,
+              "coverage": 0.4326424870466321,
+              "accuracy": 0.907185628742515
+            },
+            "0.85": {
+              "n": 247,
+              "coverage": 0.31994818652849744,
+              "accuracy": 0.9392712550607287
+            },
+            "0.9": {
+              "n": 177,
+              "coverage": 0.22927461139896374,
+              "accuracy": 0.9661016949152542
+            },
+            "0.95": {
+              "n": 68,
+              "coverage": 0.08808290155440414,
+              "accuracy": 0.9411764705882353
+            }
+          }
+        },
+        "skipped": 6,
+        "pair": {
+          "pairs": 225,
+          "pair_accuracy": 0.3111111111111111
+        },
+        "by_benchmark": {
+          "decidebench": {
+            "n": 450,
+            "accuracy": 0.6044444444444445,
+            "nll": 1.0814999924180406,
+            "top_label_ece_10_equal_width_bins": 0.056334768022716204
+          },
+          "s1mb": {
+            "n": 194,
+            "accuracy": 0.7783505154639175,
+            "nll": 0.5516604613449569,
+            "top_label_ece_10_equal_width_bins": 0.062490709351708494
+          },
+          "belebele": {
+            "n": 128,
+            "accuracy": 0.9765625,
+            "nll": 0.17521158356516708,
+            "top_label_ece_10_equal_width_bins": 0.11593629280510771
+          }
+        },
+        "by_task_family": {
+          "decidebench/action_review": {
+            "n": 50,
+            "accuracy": 0.68,
+            "nll": 0.7710335879574827,
+            "top_label_ece_10_equal_width_bins": 0.1327725569076224
+          },
+          "decidebench/agent_routing": {
+            "n": 50,
+            "accuracy": 0.7,
+            "nll": 0.9901308353890116,
+            "top_label_ece_10_equal_width_bins": 0.08705598730084924
+          },
+          "decidebench/claim_support": {
+            "n": 50,
+            "accuracy": 0.7,
+            "nll": 0.8653285798869957,
+            "top_label_ece_10_equal_width_bins": 0.12714800656883304
+          },
+          "decidebench/content_moderation": {
+            "n": 50,
+            "accuracy": 0.46,
+            "nll": 1.2608770654712531,
+            "top_label_ece_10_equal_width_bins": 0.2165308964745915
+          },
+          "decidebench/email_triage": {
+            "n": 50,
+            "accuracy": 0.64,
+            "nll": 1.1942695943236863,
+            "top_label_ece_10_equal_width_bins": 0.07715381844216367
+          },
+          "decidebench/returns_policy": {
+            "n": 50,
+            "accuracy": 0.68,
+            "nll": 0.9668017003390824,
+            "top_label_ece_10_equal_width_bins": 0.09787671035654881
+          },
+          "decidebench/rollout_gate": {
+            "n": 50,
+            "accuracy": 0.22,
+            "nll": 1.6175058497589483,
+            "top_label_ece_10_equal_width_bins": 0.2220392704672883
+          },
+          "decidebench/support_intent": {
+            "n": 50,
+            "accuracy": 0.82,
+            "nll": 0.682908678108338,
+            "top_label_ece_10_equal_width_bins": 0.11817687928781913
+          },
+          "decidebench/ticket_triage": {
+            "n": 50,
+            "accuracy": 0.54,
+            "nll": 1.3846440405275677,
+            "top_label_ece_10_equal_width_bins": 0.12135588700459149
+          },
+          "s1mb/ethics": {
+            "n": 40,
+            "accuracy": 0.675,
+            "nll": 0.7015000232540949,
+            "top_label_ece_10_equal_width_bins": 0.1150628915826067
+          },
+          "s1mb/laya__ag_news": {
+            "n": 40,
+            "accuracy": 0.875,
+            "nll": 0.4897005518276399,
+            "top_label_ece_10_equal_width_bins": 0.11089602921697983
+          },
+          "s1mb/laya__enron_spam": {
+            "n": 40,
+            "accuracy": 0.95,
+            "nll": 0.12106559534545917,
+            "top_label_ece_10_equal_width_bins": 0.08929429689435234
+          },
+          "s1mb/laya__typed_decisions": {
+            "n": 40,
+            "accuracy": 0.425,
+            "nll": 1.1889552532140244,
+            "top_label_ece_10_equal_width_bins": 0.29020690561170703
+          },
+          "s1mb/contract_nli": {
+            "n": 34,
+            "accuracy": 1.0,
+            "nll": 0.2050962516256733,
+            "top_label_ece_10_equal_width_bins": 0.1846122577753414
+          },
+          "belebele/reading_comprehension": {
+            "n": 128,
+            "accuracy": 0.9765625,
+            "nll": 0.17521158356516708,
+            "top_label_ece_10_equal_width_bins": 0.11593629280510771
+          }
+        },
+        "by_language": {
+          "en->en": {
+            "n": 676,
+            "accuracy": 0.6715976331360947,
+            "nll": 0.8858357300000632,
+            "top_label_ece_10_equal_width_bins": 0.04447594573208362
+          },
+          "en->zh": {
+            "n": 32,
+            "accuracy": 1.0,
+            "nll": 0.17348892248962947,
+            "top_label_ece_10_equal_width_bins": 0.14705946270304932
+          },
+          "zh->en": {
+            "n": 32,
+            "accuracy": 0.96875,
+            "nll": 0.16841853615894406,
+            "top_label_ece_10_equal_width_bins": 0.13230515008460905
+          },
+          "zh->zh": {
+            "n": 32,
+            "accuracy": 0.96875,
+            "nll": 0.19869426964326917,
+            "top_label_ece_10_equal_width_bins": 0.12123659120422756
+          }
+        },
+        "latency_single": {
+          "n": 772,
+          "p50_ms": 438.30333087822146,
+          "p95_ms": 773.7928735281956,
+          "mean_ms": 496.51888167486754
+        },
+        "peak_vram_mb": 8499.20849609375,
+        "permutation": {
+          "n": 99,
+          "order_flip_rate": 0.1111111111111111,
+          "mean_tv_distance": 0.09109791730910044
+        },
+        "latency_multi_q8": {
+          "n": 8,
+          "p50_ms": 791.7172759999858,
+          "p95_ms": 832.1102023500998,
+          "mean_ms": 799.1366865000202
+        },
+        "calibration": {
+          "mean_temperature": 8.681971178500545,
+          "std_temperature": 1.7553757079526129,
+          "min_temperature": 0.9923383249513478,
+          "max_temperature": 15.178465994767304,
+          "elapsed_ms": 952.5240000000395,
+          "n_splits": 5,
+          "n_groups": 451
+        }
+      },
+      "error": null
+    },
+    "openjev-adaptive-think": {
+      "report": {
+        "overall": {
+          "n": 772,
+          "accuracy": 0.7292746113989638,
+          "nll": 4.1424941850776635,
+          "multiclass_brier_sum": 0.5274671869635167,
+          "top_label_ece_10_equal_width_bins": 0.26204884624561847,
+          "bin_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 1,
+            "5": 3,
+            "6": 8,
+            "7": 4,
+            "8": 5,
+            "9": 751
+          },
+          "selective_accuracy": {
+            "0.8": {
+              "n": 756,
+              "coverage": 0.9792746113989638,
+              "accuracy": 0.7380952380952381
+            },
+            "0.85": {
+              "n": 754,
+              "coverage": 0.9766839378238342,
+              "accuracy": 0.7400530503978779
+            },
+            "0.9": {
+              "n": 751,
+              "coverage": 0.9727979274611399,
+              "accuracy": 0.7416777629826897
+            },
+            "0.95": {
+              "n": 745,
+              "coverage": 0.9650259067357513,
+              "accuracy": 0.7463087248322148
+            }
+          }
+        },
+        "skipped": 6,
+        "pair": {
+          "pairs": 225,
+          "pair_accuracy": 0.37777777777777777
+        },
+        "by_benchmark": {
+          "decidebench": {
+            "n": 450,
+            "accuracy": 0.6355555555555555,
+            "nll": 5.754001166430201,
+            "top_label_ece_10_equal_width_bins": 0.35221596176670694
+          },
+          "s1mb": {
+            "n": 194,
+            "accuracy": 0.7731958762886598,
+            "nll": 3.0255635597309976,
+            "top_label_ece_10_equal_width_bins": 0.22285704794839428
+          },
+          "belebele": {
+            "n": 128,
+            "accuracy": 0.9921875,
+            "nll": 0.169887932801107,
+            "top_label_ece_10_equal_width_bins": 0.011102611031370932
+          }
+        },
+        "by_task_family": {
+          "decidebench/action_review": {
+            "n": 50,
+            "accuracy": 0.72,
+            "nll": 3.991582702570315,
+            "top_label_ece_10_equal_width_bins": 0.27694382652824323
+          },
+          "decidebench/agent_routing": {
+            "n": 50,
+            "accuracy": 0.74,
+            "nll": 5.641291270450467,
+            "top_label_ece_10_equal_width_bins": 0.2596893678229821
+          },
+          "decidebench/claim_support": {
+            "n": 50,
+            "accuracy": 0.82,
+            "nll": 3.339841736297941,
+            "top_label_ece_10_equal_width_bins": 0.17980436549559464
+          },
+          "decidebench/content_moderation": {
+            "n": 50,
+            "accuracy": 0.56,
+            "nll": 7.882397049763988,
+            "top_label_ece_10_equal_width_bins": 0.4370151853529501
+          },
+          "decidebench/email_triage": {
+            "n": 50,
+            "accuracy": 0.66,
+            "nll": 5.690509337684033,
+            "top_label_ece_10_equal_width_bins": 0.34583312315292597
+          },
+          "decidebench/returns_policy": {
+            "n": 50,
+            "accuracy": 0.7,
+            "nll": 5.163053963840191,
+            "top_label_ece_10_equal_width_bins": 0.2988894750794815
+          },
+          "decidebench/rollout_gate": {
+            "n": 50,
+            "accuracy": 0.26,
+            "nll": 7.728483598019639,
+            "top_label_ece_10_equal_width_bins": 0.6579192205703108
+          },
+          "decidebench/support_intent": {
+            "n": 50,
+            "accuracy": 0.84,
+            "nll": 3.570382463737418,
+            "top_label_ece_10_equal_width_bins": 0.15995618470912404
+          },
+          "decidebench/ticket_triage": {
+            "n": 50,
+            "accuracy": 0.42,
+            "nll": 8.778468375507844,
+            "top_label_ece_10_equal_width_bins": 0.5699962359509707
+          },
+          "s1mb/ethics": {
+            "n": 40,
+            "accuracy": 0.775,
+            "nll": 2.555699308941119,
+            "top_label_ece_10_equal_width_bins": 0.21636599777804272
+          },
+          "s1mb/laya__ag_news": {
+            "n": 40,
+            "accuracy": 0.825,
+            "nll": 2.832048638971486,
+            "top_label_ece_10_equal_width_bins": 0.17326856367305535
+          },
+          "s1mb/laya__enron_spam": {
+            "n": 40,
+            "accuracy": 0.95,
+            "nll": 0.41569460082898513,
+            "top_label_ece_10_equal_width_bins": 0.049930494418367534
+          },
+          "s1mb/laya__typed_decisions": {
+            "n": 40,
+            "accuracy": 0.35,
+            "nll": 8.87054071593921,
+            "top_label_ece_10_equal_width_bins": 0.6412916266947828
+          },
+          "s1mb/contract_nli": {
+            "n": 34,
+            "accuracy": 1.0,
+            "nll": 1.710140525943376e-11,
+            "top_label_ece_10_equal_width_bins": 1.7101405259221364e-11
+          },
+          "belebele/reading_comprehension": {
+            "n": 128,
+            "accuracy": 0.9921875,
+            "nll": 0.169887932801107,
+            "top_label_ece_10_equal_width_bins": 0.011102611031370932
+          }
+        },
+        "by_language": {
+          "en->en": {
+            "n": 676,
+            "accuracy": 0.6923076923076923,
+            "nll": 4.699542180417249,
+            "top_label_ece_10_equal_width_bins": 0.2977839646608875
+          },
+          "en->zh": {
+            "n": 32,
+            "accuracy": 1.0,
+            "nll": 1.5874389097885977e-06,
+            "top_label_ece_10_equal_width_bins": 1.5874219783107435e-06
+          },
+          "zh->en": {
+            "n": 32,
+            "accuracy": 0.96875,
+            "nll": 0.6598411861172466,
+            "top_label_ece_10_equal_width_bins": 0.03124462976162478
+          },
+          "zh->zh": {
+            "n": 32,
+            "accuracy": 1.0,
+            "nll": 8.801280027108309e-07,
+            "top_label_ece_10_equal_width_bins": 8.801253494165884e-07
+          }
+        },
+        "latency_single": {
+          "n": 772,
+          "p50_ms": 536.4183689998754,
+          "p95_ms": 6672.205188350016,
+          "mean_ms": 1756.0708321567322
+        },
+        "peak_vram_mb": 8499.20849609375,
+        "permutation": {
+          "n": 99,
+          "order_flip_rate": 0.18181818181818182,
+          "mean_tv_distance": 0.18598105809813062
+        },
+        "latency_multi_q8": {
+          "n": 8,
+          "p50_ms": 848.5322404997078,
+          "p95_ms": 1239.0282407999166,
+          "mean_ms": 932.1752752498469
+        },
+        "adaptive_think": {
+          "total": 772,
+          "escalated": 225,
+          "escalation_rate": 0.2914507772020725,
+          "avg_thinking_tokens": 19.001295336787564
+        }
+      },
+      "error": null
+    },
+    "openjev-adaptive-think+dyncal": {
+      "report": {
+        "overall": {
+          "n": 772,
+          "accuracy": 0.7292746113989638,
+          "nll": 0.7817771125020574,
+          "multiclass_brier_sum": 0.38558151221518583,
+          "top_label_ece_10_equal_width_bins": 0.04221918534470942,
+          "bin_counts": {
+            "0": 0,
+            "1": 0,
+            "2": 8,
+            "3": 43,
+            "4": 49,
+            "5": 56,
+            "6": 88,
+            "7": 152,
+            "8": 198,
+            "9": 178
+          },
+          "selective_accuracy": {
+            "0.8": {
+              "n": 376,
+              "coverage": 0.48704663212435234,
+              "accuracy": 0.898936170212766
+            },
+            "0.85": {
+              "n": 285,
+              "coverage": 0.36917098445595853,
+              "accuracy": 0.9298245614035088
+            },
+            "0.9": {
+              "n": 178,
+              "coverage": 0.23056994818652848,
+              "accuracy": 0.9550561797752809
+            },
+            "0.95": {
+              "n": 58,
+              "coverage": 0.07512953367875648,
+              "accuracy": 0.896551724137931
+            }
+          }
+        },
+        "skipped": 6,
+        "pair": {
+          "pairs": 225,
+          "pair_accuracy": 0.37777777777777777
+        },
+        "by_benchmark": {
+          "decidebench": {
+            "n": 450,
+            "accuracy": 0.6355555555555555,
+            "nll": 1.0455920277445807,
+            "top_label_ece_10_equal_width_bins": 0.06297154300770026
+          },
+          "s1mb": {
+            "n": 194,
+            "accuracy": 0.7731958762886598,
+            "nll": 0.5637515094135819,
+            "top_label_ece_10_equal_width_bins": 0.08330321304204451
+          },
+          "belebele": {
+            "n": 128,
+            "accuracy": 0.9921875,
+            "nll": 0.184747855783527,
+            "top_label_ece_10_equal_width_bins": 0.13256675420253042
+          }
+        },
+        "by_task_family": {
+          "decidebench/action_review": {
+            "n": 50,
+            "accuracy": 0.72,
+            "nll": 0.720973810670781,
+            "top_label_ece_10_equal_width_bins": 0.13067572678251432
+          },
+          "decidebench/agent_routing": {
+            "n": 50,
+            "accuracy": 0.74,
+            "nll": 1.0162505493719045,
+            "top_label_ece_10_equal_width_bins": 0.1669510431333182
+          },
+          "decidebench/claim_support": {
+            "n": 50,
+            "accuracy": 0.82,
+            "nll": 0.611438118376341,
+            "top_label_ece_10_equal_width_bins": 0.13365061709997542
+          },
+          "decidebench/content_moderation": {
+            "n": 50,
+            "accuracy": 0.56,
+            "nll": 1.191355544016647,
+            "top_label_ece_10_equal_width_bins": 0.1653055634523944
+          },
+          "decidebench/email_triage": {
+            "n": 50,
+            "accuracy": 0.66,
+            "nll": 1.0966692174205657,
+            "top_label_ece_10_equal_width_bins": 0.11729446728940209
+          },
+          "decidebench/returns_policy": {
+            "n": 50,
+            "accuracy": 0.7,
+            "nll": 0.9557903610658546,
+            "top_label_ece_10_equal_width_bins": 0.10895982533031645
+          },
+          "decidebench/rollout_gate": {
+            "n": 50,
+            "accuracy": 0.26,
+            "nll": 1.6444424097407175,
+            "top_label_ece_10_equal_width_bins": 0.18512377128390065
+          },
+          "decidebench/support_intent": {
+            "n": 50,
+            "accuracy": 0.84,
+            "nll": 0.6817231546207119,
+            "top_label_ece_10_equal_width_bins": 0.13260157763059588
+          },
+          "decidebench/ticket_triage": {
+            "n": 50,
+            "accuracy": 0.42,
+            "nll": 1.491685084417702,
+            "top_label_ece_10_equal_width_bins": 0.21872704667924964
+          },
+          "s1mb/ethics": {
+            "n": 40,
+            "accuracy": 0.775,
+            "nll": 0.547967433455456,
+            "top_label_ece_10_equal_width_bins": 0.1624529832750645
+          },
+          "s1mb/laya__ag_news": {
+            "n": 40,
+            "accuracy": 0.825,
+            "nll": 0.5564941013620431,
+            "top_label_ece_10_equal_width_bins": 0.0811534661510351
+          },
+          "s1mb/laya__enron_spam": {
+            "n": 40,
+            "accuracy": 0.95,
+            "nll": 0.10335912472728274,
+            "top_label_ece_10_equal_width_bins": 0.07770427705343001
+          },
+          "s1mb/laya__typed_decisions": {
+            "n": 40,
+            "accuracy": 0.35,
+            "nll": 1.3993881909113057,
+            "top_label_ece_10_equal_width_bins": 0.31114578783027386
+          },
+          "s1mb/contract_nli": {
+            "n": 34,
+            "accuracy": 1.0,
+            "nll": 0.1493952590585703,
+            "top_label_ece_10_equal_width_bins": 0.13830447349798333
+          },
+          "belebele/reading_comprehension": {
+            "n": 128,
+            "accuracy": 0.9921875,
+            "nll": 0.184747855783527,
+            "top_label_ece_10_equal_width_bins": 0.13256675420253042
+          }
+        },
+        "by_language": {
+          "en->en": {
+            "n": 676,
+            "accuracy": 0.6923076923076923,
+            "nll": 0.8660732205503784,
+            "top_label_ece_10_equal_width_bins": 0.050873274104929096
+          },
+          "en->zh": {
+            "n": 32,
+            "accuracy": 1.0,
+            "nll": 0.16600963424842688,
+            "top_label_ece_10_equal_width_bins": 0.1449310223570349
+          },
+          "zh->en": {
+            "n": 32,
+            "accuracy": 0.96875,
+            "nll": 0.23779692294785715,
+            "top_label_ece_10_equal_width_bins": 0.10452151930583597
+          },
+          "zh->zh": {
+            "n": 32,
+            "accuracy": 1.0,
+            "nll": 0.16076949778910535,
+            "top_label_ece_10_equal_width_bins": 0.13976257665796632
+          }
+        },
+        "latency_single": {
+          "n": 772,
+          "p50_ms": 537.6450184364037,
+          "p95_ms": 6673.431837786545,
+          "mean_ms": 1757.2974815932603
+        },
+        "peak_vram_mb": 8499.20849609375,
+        "permutation": {
+          "n": 99,
+          "order_flip_rate": 0.18181818181818182,
+          "mean_tv_distance": 0.12560138960033282
+        },
+        "latency_multi_q8": {
+          "n": 8,
+          "p50_ms": 848.5322404997078,
+          "p95_ms": 1239.0282407999166,
+          "mean_ms": 932.1752752498469
+        },
+        "calibration": {
+          "mean_temperature": 9.004869750458004,
+          "std_temperature": 1.879247649859503,
+          "min_temperature": 1.75432430532887,
+          "max_temperature": 14.864540306955199,
+          "elapsed_ms": 946.9733649998489,
+          "n_splits": 5,
+          "n_groups": 451
+        },
+        "adaptive_think": {
+          "total": 772,
+          "escalated": 225,
+          "escalation_rate": 0.2914507772020725,
+          "avg_thinking_tokens": 19.001295336787564
+        }
+      },
+      "error": null
+    }
+  }
+}

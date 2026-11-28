@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="476" viewBox="0 0 960 476" role="img" aria-label="Open JEV No-LLM-Fine-Tuning Decision Pipeline">
+  <title>Open JEV No-LLM-Fine-Tuning Decision Pipeline</title>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; }
+      .num { font-variant-numeric: tabular-nums; }
+    </style>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="474" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="26.0" y="34.0" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">Open JEV No-LLM-Fine-Tuning Decision Pipeline</text>
+  <text x="26.0" y="54.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Frozen Qwen3-4B-Instruct-2507 weights with 4 modular upgrades wired into the Web UI &amp; /decide API</text>
+  <rect x="24" y="68" width="912" height="362" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="44" y="88" width="230" height="82" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="58.0" y="110.0" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="start">Input Payload</text>
+  <text x="58.0" y="132.0" font-size="10.5" font-weight="500" fill="#334155" text-anchor="start">Context S · Question Q · Candidates C</text>
+  <text x="58.0" y="152.0" font-size="10" font-weight="500" fill="#64748b" text-anchor="start">2–8 options (API) · ≤ 4,096 tokens</text>
+  <line x1="274" y1="129" x2="310" y2="129" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <rect x="314" y="88" width="282" height="82" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/>
+  <rect x="326" y="99" width="22" height="16" rx="4" fill="#4f46e5"/>
+  <text x="337.0" y="111.0" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle" class="num">01</text>
+  <text x="354.0" y="111.0" font-size="12.5" font-weight="700" fill="#1e1b4b" text-anchor="start">Shared-Prefix KV Reuse</text>
+  <text x="326.0" y="133.0" font-size="10" font-weight="500" fill="#4338ca" text-anchor="start">eval/prefix_kv.py · DynamicCache</text>
+  <text x="326.0" y="153.0" font-size="10.5" font-weight="700" fill="#312e81" text-anchor="start" class="num">-31.1% 8Q p50 latency</text>
+  <line x1="596" y1="129" x2="632" y2="129" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <rect x="636" y="88" width="280" height="82" rx="8" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/>
+  <rect x="648" y="99" width="22" height="16" rx="4" fill="#4f46e5"/>
+  <text x="659.0" y="111.0" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle" class="num">02</text>
+  <text x="676.0" y="111.0" font-size="12.5" font-weight="700" fill="#1e1b4b" text-anchor="start">PriDe + 2-Pass Cyclic Debias</text>
+  <text x="648.0" y="133.0" font-size="10" font-weight="500" fill="#4338ca" text-anchor="start">eval/debias.py · Log-prob fusion</text>
+  <text x="648.0" y="153.0" font-size="10.5" font-weight="700" fill="#312e81" text-anchor="start" class="num">Order flip 14.1% → 11.1%</text>
+  <path d="M 776 170 L 776 186 L 174 186 L 174 208" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <rect x="44" y="212" width="260" height="86" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="56" y="224" width="22" height="16" rx="4" fill="#d97706"/>
+  <text x="67.0" y="236.0" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle" class="num">03</text>
+  <text x="84.0" y="236.0" font-size="12.5" font-weight="700" fill="#78350f" text-anchor="start">Uncertainty Gate</text>
+  <text x="56.0" y="259.0" font-size="11" font-weight="700" fill="#92400e" text-anchor="start" class="num">u ≥ 0.35 or TV ≥ 0.08</text>
+  <text x="56.0" y="280.0" font-size="9.8" font-weight="500" fill="#b45309" text-anchor="start">eval/adaptive_think.py · T₀ = 4.0</text>
+  <path d="M 304 240 L 332 240 L 332 224 L 404 224" fill="none" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <rect x="318" y="202" width="84" height="16" rx="4" fill="#dcfce7"/>
+  <text x="360.0" y="213.5" font-size="9.2" font-weight="700" fill="#15803d" text-anchor="middle" class="num">Confident · 70.9%</text>
+  <path d="M 304 270 L 332 270 L 332 286 L 404 286" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arrow-violet)"/>
+  <rect x="318" y="292" width="84" height="16" rx="4" fill="#ede9fe"/>
+  <text x="360.0" y="303.5" font-size="9.2" font-weight="700" fill="#6d28d9" text-anchor="middle" class="num">Uncertain · 29.1%</text>
+  <rect x="408" y="200" width="504" height="48" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+  <text x="424.0" y="220.0" font-size="12" font-weight="700" fill="#14532d" text-anchor="start">System 1 Fast Path</text>
+  <text x="424.0" y="237.0" font-size="10" font-weight="500" fill="#166534" text-anchor="start">Keep debiased logits directly with zero extra generation</text>
+  <rect x="408" y="260" width="504" height="52" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="424.0" y="281.0" font-size="12" font-weight="700" fill="#2e1065" text-anchor="start">System 2 Bounded Thinking</text>
+  <text x="424.0" y="299.0" font-size="10" font-weight="500" fill="#5b21b6" text-anchor="start">Greedy ≤ 96 tok · stop at Answer: · 1-step A..J logit readout</text>
+  <path d="M 912 224 L 924 224 L 924 323 L 280 323 L 280 332" fill="none" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrow-slate)"/>
+  <line x1="660" y1="312" x2="660" y2="323" stroke="#7c3aed" stroke-width="1.8"/>
+  <rect x="44" y="336" width="472" height="78" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <rect x="56" y="348" width="22" height="16" rx="4" fill="#059669"/>
+  <text x="67.0" y="360.0" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle" class="num">04</text>
+  <text x="84.0" y="360.0" font-size="12.5" font-weight="700" fill="#064e3b" text-anchor="start">Feature-Aware Dynamic Calibration T(x)</text>
+  <text x="56.0" y="381.0" font-size="10" font-weight="500" fill="#047857" text-anchor="start">eval/calibrator.py · 6-feature L-BFGS · 100% Top-1 rank-preserving</text>
+  <text x="56.0" y="400.0" font-size="10.5" font-weight="700" fill="#065f46" text-anchor="start" class="num">OOF ECE 0.294 → 0.034 / 0.042</text>
+  <line x1="516" y1="375" x2="552" y2="375" stroke="#059669" stroke-width="2.0" marker-end="url(#arrow-green)"/>
+  <rect x="556" y="336" width="360" height="78" rx="8" fill="#15803d" stroke="#15803d" stroke-width="1.5"/>
+  <text x="574.0" y="360.0" font-size="13" font-weight="700" fill="#ffffff" text-anchor="start">Calibrated Decision Output</text>
+  <text x="574.0" y="381.0" font-size="10.5" font-weight="600" fill="#dcfce7" text-anchor="start">Best choice · Normalized distribution p</text>
+  <text x="574.0" y="400.0" font-size="10" font-weight="500" fill="#bbf7d0" text-anchor="start">Returns T(x) · perm TV · System 2 status</text>
+  <rect x="24" y="440" width="228" height="22" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="138.0" y="454.5" font-size="9.8" font-weight="600" fill="#334155" text-anchor="middle">base: Single-pass uncalibrated</text>
+  <rect x="262" y="440" width="326" height="22" rx="6" fill="#ecfdf5" stroke="#86efac" stroke-width="1"/>
+  <text x="425.0" y="454.5" font-size="9.8" font-weight="700" fill="#166534" text-anchor="middle">kv-debias+dyncal: 01 → 02 → 04 (Fast calibrated)</text>
+  <rect x="598" y="440" width="338" height="22" rx="6" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="767.0" y="454.5" font-size="9.8" font-weight="700" fill="#5b21b6" text-anchor="middle">adaptive-think+dyncal: 01 → 02 → 03 → 04 (Max accuracy)</text>
+</svg>

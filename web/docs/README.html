@@ -1,204 +1,396 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open JEV · README</title><style>body{max-width:900px;margin:40px auto;padding:0 24px;font:16px/1.7 system-ui;color:#183c33;background:#f5f7f3}a{color:#27664b}pre{overflow:auto;padding:16px;background:#e6ede5}table{display:block;overflow:auto;border-collapse:collapse}th,td{padding:8px;border:1px solid #bdcdbf}code{font-size:13px}blockquote{border-left:3px solid #6b8872;padding-left:20px}h1{font-size:40px}img{max-width:100%;height:auto}</style><body><h1>Open JEV</h1>
 <p><strong>English</strong> | <a href="README.zh-CN.html">简体中文</a></p>
-<p>Local, bilingual probability decisions from your context, questions, and candidate answers.</p>
-<p><strong>Open JEV is an independent open-source alternative project inspired by <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">TypeSafe's Jev</a>. It is not affiliated with, sponsored by, or endorsed by TypeSafe. It does not contain Jev's proprietary code, weights, or RLCD implementation.</strong> The project name does not imply an official open-source release of Jev.</p>
+<p>&lt;p&gt;&lt;a href=&quot;LICENSE&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/License-Apache--2.0-blue.svg&quot; alt=&quot;License: Apache-2.0&quot; height=&quot;20&quot;&gt;&lt;/a&gt; &lt;a href=&quot;https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507&quot;&gt;&lt;img src=&quot;https://img.shields.io/badge/Backbone-Qwen3--4B--Instruct--2507-indigo.svg&quot; alt=&quot;Backbone: Qwen3-4B-Instruct-2507&quot; height=&quot;20&quot;&gt;&lt;/a&gt;&lt;/p&gt;</p>
+<p><strong>Give it context, a natural-language question, and candidate answers—get a normalized probability distribution locally, with zero LLM fine-tuning.</strong></p>
+<p>Open JEV builds on frozen <code>Qwen3-4B-Instruct-2507</code> (revision <code>cdbee75f17c01a7cc42f958dc650907174af0554</code>) to return normalized probabilities strictly over your supplied options, without training weights or parsing brittle JSON prose. Both the web UI and the <code>/decide</code> HTTP API now support switching freely among <code>base</code>, <code>kv-debias+dyncal</code>, and <code>adaptive-think+dyncal</code> inference modes.</p>
 <blockquote>
-<p>Research preview. The current backend is frozen <strong>Qwen3-4B-Instruct-2507</strong>, not a newly trained Open JEV foundation model. There is no demonstrated performance lead over Jev or other competing systems.</p>
+<p><strong>Non-Affiliation Notice:</strong> Open JEV is an independent open-source alternative project inspired by <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">TypeSafe's Jev</a>. It is <strong>not</strong> affiliated with, sponsored by, or endorsed by TypeSafe and contains no proprietary Jev code, weights, or RLCD implementation.</p>
 </blockquote>
-<h2>Demo</h2>
-<p><img src="docs/images/demo-en.png" alt="Open JEV English interface with example context, two questions, and actual model results" /></p>
-<p>English UI and English example, captured from real local inference. The displayed probabilities and elapsed time belong to this demonstration run, not the benchmark below.</p>
-<h2>What it does</h2>
+<hr />
+<h2>Benchmarks &amp; Exploratory Same-Suite Comparison</h2>
 <ul>
-<li>Accept English or Chinese context, free-form questions, and your own candidate descriptions. No intent registration or question-specific training is required to submit a new question; reliable performance on arbitrary tasks is not guaranteed.</li>
-<li>Return a choice and relative probabilities <strong>only over the supplied candidates</strong>. No additional answer or abstention option is inserted.</li>
-<li>Support Choice and Binary decisions, multiple questions per request, editable examples, and JSON export.</li>
-<li>Run inference locally, without a paid inference API. The web interface starts in English; switch to 中文 without changing your inputs or results.</li>
-<li>Publish model identity, scoring protocol, evaluation limitations, and a frozen results snapshot.</li>
+<li><strong>Evaluation Suite (<code>778</code> items):</strong> <strong>DecideBench</strong> (<code>450</code> items, <code>225</code> contrastive pairs across 9 task families); <strong>S1MB</strong> (<code>200</code> items across 5 configs: <code>contract_nli</code>, <code>ethics</code>, <code>laya__typed_decisions</code>, <code>laya__enron_spam</code>, <code>laya__ag_news</code>); and <strong>Belebele</strong> (<code>128</code> items: 32 passage families $\times$ 4 <code>en/zh</code> views). Open JEV skips <code>6</code> <code>s1mb/contract_nli</code> items exceeding <code>4,096</code> tokens (<code>n=772</code>; S1MB <code>n=194</code>).</li>
+<li><strong>Hardware &amp; Metrics:</strong> Google Colab Tesla T4 (<code>16 GB</code> VRAM, <code>14.56 GiB</code> usable, FP16), reporting Accuracy, Pair Accuracy, Selective Accuracy at confidence $\ge 0.85$ (<code>SelAcc@0.85</code>), NLL, multiclass Brier sum, 10-bin ECE, Order-flip rate (<code>n=99</code> Open JEV; <code>n=100</code> competitors), single-query <code>p50</code>, 8-question shared-context <code>p50</code> (<code>8Q p50</code>), and peak VRAM.</li>
 </ul>
-<p>The current engine reads one next-token answer-label distribution per question rather than generating an explanation. It still uses an autoregressively pretrained language model. Questions currently run sequentially and re-encode the context; shared-context computation is planned, not delivered.</p>
-<h2>How it fits into an application</h2>
-<p>Open JEV turns a bounded decision into a reusable interface:</p>
-<p><strong>Context → your questions and candidate answers → candidate probabilities → your application's next step.</strong></p>
-<p>You define the decisions at request time. The context can contain a message, document excerpt, conversation, or application state serialized as text. Each question has its own candidate set. The API returns stable candidate IDs alongside scores, so an application can map a selected ID to a workflow branch without interpreting a generated explanation.</p>
+<p><img src="docs/images/openjev-ablation-en.svg" alt="Open JEV Progressive Ablation on Colab T4" /></p>
+<h3>Table 1: Progressive Ablation (<code>n=772</code>, Colab T4 FP16)</h3>
 <table>
 <thead>
 <tr>
-<th>Capability available today</th>
-<th>What you can do with it</th>
+<th>Variant</th>
+<th style="text-align:right">Acc</th>
+<th style="text-align:right">Pair acc</th>
+<th style="text-align:right">SelAcc@0.85 (cov)</th>
+<th style="text-align:right">NLL</th>
+<th style="text-align:right">Brier</th>
+<th style="text-align:right">ECE</th>
+<th style="text-align:right">Flip</th>
+<th style="text-align:right">Esc%</th>
+<th style="text-align:right">p50 ms</th>
+<th style="text-align:right">8Q p50 ms</th>
+<th style="text-align:right">VRAM MB</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Free-form questions and candidate descriptions</td>
-<td>Change the decision being asked without adding a fixed intent class or retraining for each question</td>
+<td><code>openjev-base</code></td>
+<td style="text-align:right">69.3%</td>
+<td style="text-align:right">30.2%</td>
+<td style="text-align:right">70.1% (96.8%)</td>
+<td style="text-align:right">4.552</td>
+<td style="text-align:right">0.598</td>
+<td style="text-align:right">0.294</td>
+<td style="text-align:right">14.1%</td>
+<td style="text-align:right">-</td>
+<td style="text-align:right">$\colorbox{#dbeafe}{\color{#1e3a8a}\textbf{\ 205\ }}$</td>
+<td style="text-align:right">1,117</td>
+<td style="text-align:right">$\colorbox{#dbeafe}{\color{#1e3a8a}\textbf{\ 8,004\ }}$</td>
 </tr>
 <tr>
-<td>Several questions about the same context</td>
-<td>Request topic, requested action, and another relevant property through one API request; execution is currently sequential</td>
+<td><code>openjev-kv-debias</code></td>
+<td style="text-align:right">71.0%</td>
+<td style="text-align:right">31.1%</td>
+<td style="text-align:right">72.1% (93.9%)</td>
+<td style="text-align:right">3.930</td>
+<td style="text-align:right">0.556</td>
+<td style="text-align:right">0.267</td>
+<td style="text-align:right">$\colorbox{#16a34a}{\color{white}\textbf{\ 11.1%\ }}$</td>
+<td style="text-align:right">-</td>
+<td style="text-align:right">437</td>
+<td style="text-align:right">$\colorbox{#16a34a}{\color{white}\textbf{\ 792\ }}$</td>
+<td style="text-align:right">8,499</td>
 </tr>
 <tr>
-<td>Choice and Binary outputs</td>
-<td>Compare several supplied alternatives, or inspect one designated positive alternative in a two-option decision</td>
+<td><code>openjev-kv-debias+tempcal</code></td>
+<td style="text-align:right">71.0%</td>
+<td style="text-align:right">31.1%</td>
+<td style="text-align:right">92.3% (32.0%)</td>
+<td style="text-align:right">0.814</td>
+<td style="text-align:right">0.415</td>
+<td style="text-align:right">0.046</td>
+<td style="text-align:right">$\colorbox{#16a34a}{\color{white}\textbf{\ 11.1%\ }}$</td>
+<td style="text-align:right">-</td>
+<td style="text-align:right">438</td>
+<td style="text-align:right">$\colorbox{#16a34a}{\color{white}\textbf{\ 792\ }}$</td>
+<td style="text-align:right">8,499</td>
 </tr>
 <tr>
-<td>Full candidate distribution</td>
-<td>Retain scores for every supplied answer instead of receiving only the winning label</td>
+<td>$\colorbox{#15803d}{\color{white}\textbf{\ openjev-kv-debias+dyncal\ }}$</td>
+<td style="text-align:right">71.0%</td>
+<td style="text-align:right">31.1%</td>
+<td style="text-align:right">$\colorbox{#16a34a}{\color{white}\textbf{\ 93.9%\ }}$ (32.0%)</td>
+<td style="text-align:right">0.798</td>
+<td style="text-align:right">0.405</td>
+<td style="text-align:right">$\colorbox{#16a34a}{\color{white}\textbf{\ 0.034\ }}$</td>
+<td style="text-align:right">$\colorbox{#16a34a}{\color{white}\textbf{\ 11.1%\ }}$</td>
+<td style="text-align:right">-</td>
+<td style="text-align:right">438</td>
+<td style="text-align:right">$\colorbox{#16a34a}{\color{white}\textbf{\ 792\ }}$</td>
+<td style="text-align:right">8,499</td>
 </tr>
 <tr>
-<td>English and Chinese input</td>
-<td>Try monolingual and cross-language workflows; assess quality separately for each language combination</td>
+<td><code>openjev-adaptive-think</code></td>
+<td style="text-align:right">$\colorbox{#16a34a}{\color{white}\textbf{\ 72.9%\ }}$</td>
+<td style="text-align:right">$\colorbox{#16a34a}{\color{white}\textbf{\ 37.8%\ }}$</td>
+<td style="text-align:right">74.0% (97.7%)</td>
+<td style="text-align:right">4.142</td>
+<td style="text-align:right">0.527</td>
+<td style="text-align:right">0.262</td>
+<td style="text-align:right">18.2%</td>
+<td style="text-align:right">29.1%</td>
+<td style="text-align:right">536</td>
+<td style="text-align:right">849</td>
+<td style="text-align:right">8,499</td>
 </tr>
 <tr>
-<td>Local HTTP API and JSON export</td>
-<td>Integrate with your own application or save outputs for review and experiments</td>
-</tr>
-<tr>
-<td>Model and protocol identifiers</td>
-<td>Track which model artifact and scoring protocol produced a result</td>
+<td>$\colorbox{#15803d}{\color{white}\textbf{\ openjev-adaptive-think+dyncal\ }}$</td>
+<td style="text-align:right">$\colorbox{#16a34a}{\color{white}\textbf{\ 72.9%\ }}$</td>
+<td style="text-align:right">$\colorbox{#16a34a}{\color{white}\textbf{\ 37.8%\ }}$</td>
+<td style="text-align:right">93.0% (36.9%)</td>
+<td style="text-align:right">$\colorbox{#16a34a}{\color{white}\textbf{\ 0.782\ }}$</td>
+<td style="text-align:right">$\colorbox{#16a34a}{\color{white}\textbf{\ 0.386\ }}$</td>
+<td style="text-align:right">0.042</td>
+<td style="text-align:right">18.2%</td>
+<td style="text-align:right">29.1%</td>
+<td style="text-align:right">538</td>
+<td style="text-align:right">849</td>
+<td style="text-align:right">8,499</td>
 </tr>
 </tbody>
 </table>
-<p>Open JEV currently accepts text, not raw audio, images, PDFs, or live device feeds. Those inputs need an upstream transcription, extraction, or serialization step. It returns decisions; it does not send messages, operate devices, or execute tools itself.</p>
-<h2>Possible use cases</h2>
-<p><strong>The examples below are hypothetical integration ideas, not shipped integrations or validated domain benchmarks.</strong> The listed candidates are supplied by the application. They are illustrative rather than a built-in taxonomy, and can be replaced for every request.</p>
+<p><em>Notes:</em> (1) Post-calibration <code>SelAcc@0.85</code> operates at a stricter coverage point (<code>32.0%</code> / <code>36.9%</code> vs. <code>96.8%</code>), trading coverage for precision. (2) Two-pass debiasing and System 2 thinking increase single-query <code>p50</code> from <code>205 ms</code> to <code>437–538 ms</code> (<code>2.1×–2.6×</code>). (3) Step-2 pure KV ablation (<a href="reports/step2-ablation-comparison.json"><code>reports/step2-ablation-comparison.json</code></a>, <code>n=578</code>): enabling <code>prefix_kv</code> alone (<code>qwen3-4b-kv</code>) cuts <code>8Q p50</code> from <code>904 ms</code> to <code>623 ms</code> (<code>-31.1%</code>) at identical <code>67.6%</code> accuracy.</p>
+<p><img src="docs/images/openjev-competitors-en.svg" alt="Open JEV vs. Open-Source Competitors on Colab T4" /></p>
+<h3>Table 2: Exploratory Same-Suite Multi-Model Comparison (Colab T4 FP16)</h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align:right">$n$ (Skip)</th>
+<th style="text-align:right">Acc</th>
+<th style="text-align:right">Pair acc</th>
+<th style="text-align:right">SelAcc@0.85 (cov)</th>
+<th style="text-align:right">NLL</th>
+<th style="text-align:right">Brier</th>
+<th style="text-align:right">ECE</th>
+<th style="text-align:right">Flip</th>
+<th style="text-align:right">p50 ms</th>
+<th style="text-align:right">8Q p50 ms</th>
+<th style="text-align:right">VRAM MB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$\colorbox{#15803d}{\color{white}\textbf{\ Open JEV (KV+Debias+DynCal)\ }}$</td>
+<td style="text-align:right">772 (6)</td>
+<td style="text-align:right">71.0%</td>
+<td style="text-align:right">31.1%</td>
+<td style="text-align:right">93.9% (32.0%)</td>
+<td style="text-align:right">0.798</td>
+<td style="text-align:right">0.405</td>
+<td style="text-align:right">$\colorbox{#16a34a}{\color{white}\textbf{\ 0.034\ }}$</td>
+<td style="text-align:right">11.1%</td>
+<td style="text-align:right">438</td>
+<td style="text-align:right">792</td>
+<td style="text-align:right">8,499</td>
+</tr>
+<tr>
+<td>$\colorbox{#15803d}{\color{white}\textbf{\ Open JEV (Adaptive+DynCal)\ }}$</td>
+<td style="text-align:right">772 (6)</td>
+<td style="text-align:right">$\colorbox{#16a34a}{\color{white}\textbf{\ 72.9%\ }}$</td>
+<td style="text-align:right">$\colorbox{#16a34a}{\color{white}\textbf{\ 37.8%\ }}$</td>
+<td style="text-align:right">93.0% (36.9%)</td>
+<td style="text-align:right">$\colorbox{#16a34a}{\color{white}\textbf{\ 0.782\ }}$</td>
+<td style="text-align:right">$\colorbox{#16a34a}{\color{white}\textbf{\ 0.386\ }}$</td>
+<td style="text-align:right">0.042</td>
+<td style="text-align:right">18.2%</td>
+<td style="text-align:right">538</td>
+<td style="text-align:right">849</td>
+<td style="text-align:right">8,499</td>
+</tr>
+<tr>
+<td><code>laya-421m</code></td>
+<td style="text-align:right">778 (0)</td>
+<td style="text-align:right">45.8%</td>
+<td style="text-align:right">14.2%</td>
+<td style="text-align:right">100.0% (0.8%)</td>
+<td style="text-align:right">1.210</td>
+<td style="text-align:right">0.651</td>
+<td style="text-align:right">0.066</td>
+<td style="text-align:right">32.0%</td>
+<td style="text-align:right">$\colorbox{#dbeafe}{\color{#1e3a8a}\textbf{\ 45\ }}$</td>
+<td style="text-align:right">$\colorbox{#dbeafe}{\color{#1e3a8a}\textbf{\ 148\ }}$</td>
+<td style="text-align:right">2,409</td>
+</tr>
+<tr>
+<td><code>gliclass-multilang</code></td>
+<td style="text-align:right">778 (0)</td>
+<td style="text-align:right">37.0%</td>
+<td style="text-align:right">8.4%</td>
+<td style="text-align:right">N/A*</td>
+<td style="text-align:right">N/A*</td>
+<td style="text-align:right">N/A*</td>
+<td style="text-align:right">N/A*</td>
+<td style="text-align:right">20.0%</td>
+<td style="text-align:right">108</td>
+<td style="text-align:right">446</td>
+<td style="text-align:right">3,480</td>
+</tr>
+<tr>
+<td><code>bge-reranker-v2-m3</code></td>
+<td style="text-align:right">778 (0)</td>
+<td style="text-align:right">34.6%</td>
+<td style="text-align:right">4.9%</td>
+<td style="text-align:right">42.6% (7.8%)</td>
+<td style="text-align:right">1.519</td>
+<td style="text-align:right">0.764</td>
+<td style="text-align:right">0.126</td>
+<td style="text-align:right">$\colorbox{#dbeafe}{\color{#1e3a8a}\textbf{\ 0.0%\ }}$</td>
+<td style="text-align:right">53</td>
+<td style="text-align:right">164</td>
+<td style="text-align:right">$\colorbox{#dbeafe}{\color{#1e3a8a}\textbf{\ 1,789\ }}$</td>
+</tr>
+</tbody>
+</table>
+<p><em>Methodology &amp; scope notes:</em></p>
+<ol>
+<li><strong><code>gliclass-multilang</code> marked <code>N/A*</code>:</strong> The frozen T4 run used <code>ZeroShotClassificationPipeline(..., classification_type=&quot;single-label&quot;)</code>, returning only the top-1 label and zeroing remaining probabilities, which distorts <code>SelAcc</code>, <code>NLL</code>, <code>Brier</code>, and <code>ECE</code>. Fixed to <code>classification_type=&quot;multi-label&quot;</code> in <a href="eval/competitors.py"><code>eval/competitors.py</code></a> for future reruns.</li>
+<li><strong>Parameter &amp; compute asymmetry:</strong> Open JEV is a <code>4B</code> FP16 model (<code>8,499 MB</code> VRAM, <code>438–538 ms</code> single-query <code>p50</code>), compared against <code>421M–~2B</code> lightweight baselines (<code>1,789–3,480 MB</code> VRAM, <code>45–108 ms</code> <code>p50</code>) without separate dev-set adapter tuning per competitor.</li>
+<li><strong>Language coverage (<code>laya-421m</code>):</strong> <code>laya-421m</code> is English-only (<code>language: en</code>), scoring <code>18.8%–31.2%</code> on Chinese-involved Belebele views; on the English-only <code>en→en</code> subset (<code>n=676</code> vs. <code>682</code>), <code>openjev-adaptive-think+dyncal</code> scores <code>69.2%</code> vs. <code>48.7%</code> (<code>+20.5 pp</code> rather than <code>+27.1 pp</code>).</li>
+<li><strong>Interface, denominator &amp; calibration asymmetry:</strong> <code>bge-reranker-v2-m3</code> is a retrieval cross-encoder adapted via pairwise logit softmax (<code>0.0%</code> flip by design); Open JEV skips 6 long items (<code>n=772</code> vs. <code>778</code>; flip <code>n=99</code> vs. <code>100</code>) and fits its 5-fold OOF calibrator, priors, and gating thresholds on the same 772-item suite (without family-level bootstrap CIs), whereas competitors run zero-shot.</li>
+<li><strong>Other baselines:</strong> <code>gliner2.5-decide</code> and <code>gliner2.5-multi-decide</code> hit CUDA OOM on the full <code>n=778</code> T4 run (in Step 1 on <code>n=500</code>, <code>78</code> skipped, they scored <code>33.8%</code> / <code>37.8%</code> Acc, <code>0.252</code> / <code>0.178</code> ECE, <code>2,242</code> / <code>1,527 MB</code>). <code>kev-4b</code> and <code>kev-0.8b</code> failed to start due to a <code>peft</code> / <code>transformers 5.x</code> <code>BloomPreTrainedModel</code> import conflict.</li>
+</ol>
+<h3>Table 3: Per-Benchmark &amp; English-Only (<code>en→en</code>) Accuracy Breakdown</h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align:right">DecideBench ($n=450$)</th>
+<th style="text-align:right">S1MB ($n=194/200$)</th>
+<th style="text-align:right">Belebele ($n=128$)</th>
+<th style="text-align:right"><code>en→en</code> ($n=676/682$)</th>
+<th>Operating Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>openjev-base</code></td>
+<td style="text-align:right">59.1%</td>
+<td style="text-align:right">74.2% (194)</td>
+<td style="text-align:right">97.7%</td>
+<td style="text-align:right">65.1% (676)</td>
+<td>Uncalibrated single-pass baseline (<code>205 ms</code> <code>p50</code>)</td>
+</tr>
+<tr>
+<td>$\colorbox{#15803d}{\color{white}\textbf{\ Open JEV (KV+Debias+DynCal)\ }}$</td>
+<td style="text-align:right">60.4%</td>
+<td style="text-align:right">$\colorbox{#16a34a}{\color{white}\textbf{\ 77.8%\ }}$ (194)</td>
+<td style="text-align:right">97.7%</td>
+<td style="text-align:right">67.2% (676)</td>
+<td>Best OOF ECE (<code>0.034</code>, <code>11.1%</code> flip, <code>792 ms</code> <code>8Q p50</code>)</td>
+</tr>
+<tr>
+<td>$\colorbox{#15803d}{\color{white}\textbf{\ Open JEV (Adaptive+DynCal)\ }}$</td>
+<td style="text-align:right">$\colorbox{#16a34a}{\color{white}\textbf{\ 63.6%\ }}$</td>
+<td style="text-align:right">77.3% (194)</td>
+<td style="text-align:right">$\colorbox{#16a34a}{\color{white}\textbf{\ 99.2%\ }}$</td>
+<td style="text-align:right">$\colorbox{#16a34a}{\color{white}\textbf{\ 69.2%\ }}$ (676)</td>
+<td>Highest accuracy (<code>72.9%</code> / <code>37.8%</code> Pair, <code>0.782</code> NLL)</td>
+</tr>
+<tr>
+<td><code>laya-421m</code></td>
+<td style="text-align:right">44.2%</td>
+<td style="text-align:right">59.5% (200)</td>
+<td style="text-align:right">29.7%</td>
+<td style="text-align:right">48.7% (682)</td>
+<td>Ultra-low-latency English edge (<code>45 ms</code>, <code>2.4 GB</code>), <code>-20.5 pp</code> <code>en→en</code></td>
+</tr>
+<tr>
+<td><code>gliclass-multilang</code></td>
+<td style="text-align:right">33.6%</td>
+<td style="text-align:right">46.5% (200)</td>
+<td style="text-align:right">34.4%</td>
+<td style="text-align:right">37.7% (682)</td>
+<td>Zero-shot multilingual classifier (<code>108 ms</code>, <code>3.5 GB</code>)</td>
+</tr>
+<tr>
+<td><code>bge-reranker-v2-m3</code></td>
+<td style="text-align:right">30.0%</td>
+<td style="text-align:right">44.5% (200)</td>
+<td style="text-align:right">35.2%</td>
+<td style="text-align:right">34.8% (682)</td>
+<td>Order-invariant (<code>0.0%</code> flip) reranker (<code>53 ms</code>, <code>1.8 GB</code>)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Demo</h2>
+<p><img src="docs/images/demo-en.png" alt="Open JEV English interface with example context, two questions, and actual model results" /></p>
+<p><em>English UI and example rendered with real <code>Qwen3-4B-Instruct-2507</code> (<code>CUDA FP16</code>) outputs in <code>kv-debias+dyncal</code> mode. The web UI lets you switch directly between <code>Base</code>, <code>KV + Debias + DynCal</code>, and <code>Adaptive + DynCal</code> modes and displays per-question metadata such as temperature $T$, permutation TV, and System 2 thinking tokens.</em></p>
+<hr />
+<h2>Architecture &amp; No-LLM-Fine-Tuning Engine</h2>
+<p><a href="decisionmaking/modes.py"><code>decisionmaking/modes.py</code></a> wires all three inference modes (<code>base</code>, <code>kv-debias+dyncal</code>, <code>adaptive-think+dyncal</code>) into <a href="decisionmaking/server.py"><code>decisionmaking/server.py</code></a>, supporting both PyTorch (<code>instruction</code>) and local Apple Silicon (<code>mlx</code>) backends. Built-in online presets are full-fit on the 772-item Colab T4 FP16 suite (whereas Table 1 ECE <code>0.034</code> / <code>0.042</code> is 5-fold OOF) and include PriDe position priors for $M \in {2,3,4,5,6,8,9,10}$ (<code>M=7</code> uses the 2-pass cyclic fallback), overridable via <code>DECISION_CALIBRATOR</code> or <code>data/calibrator-{mode}.json</code>.</p>
+<p><img src="docs/images/openjev-architecture-en.svg" alt="Open JEV No-LLM-Fine-Tuning Decision Pipeline" /></p>
+<p>Given serialized context $S$, question $Q$, and $M$ candidates $C = {c_1, \dots, c_M}$ ($2 \le M \le 10$ in eval; $2 \le M \le 8$ in the HTTP API), the engine implements $(S, Q, C) \mapsto p \in \Delta^{M-1}$, $\hat{c} = \arg\max_i p_i$ with all 4B weights frozen:</p>
+<ol>
+<li><strong>Shared-Prefix KV Reuse (<a href="eval/prefix_kv.py"><code>eval/prefix_kv.py</code></a>):</strong> Prefills common prefix $x_{1:L}$ ($L \ge 16$) once into <code>DynamicCache</code> and crops in-place (<code>cache.crop(-(cur_len - L))</code>) per question or permutation, cutting <code>8Q p50</code> by <code>-31.1%</code> (<code>904 ms → 623 ms</code>) in Step 2 (<code>n=578</code>).</li>
+<li><strong>Unlabeled PriDe + 2-Pass Cyclic Debiasing (<a href="eval/debias.py"><code>eval/debias.py</code></a>):</strong> Estimates position priors on unlabeled items and fuses canonical order $C^{(0)}$ with half-period shift $C^{(1)}$ in log-probability space, emitting <code>perm_tv_distance</code>.</li>
+<li><strong>Group-CV Dynamic Calibration (<a href="eval/calibrator.py"><code>eval/calibrator.py</code></a>):</strong> Predicts $T(x) = \mathrm{clip}(\exp(w^\top \tilde{x} + b), 0.5, 25.0)$ from 6 diagnostic features via 5-fold <code>GroupKFold</code> L-BFGS (<code>n_groups = 451</code>), preserving 100% of Top-1 choices.</li>
+<li><strong>Entropy-Gated Adaptive Thinking (<a href="eval/adaptive_think.py"><code>eval/adaptive_think.py</code></a>):</strong> Escalates items with $u \ge 0.35$ or $\mathrm{TV}_{\mathrm{perm}} \ge 0.08$ (<code>29.1%</code>) to $\le 96$-token greedy thinking, then reads exact <code>A..J</code> logits after <code>\nAnswer: </code>.</li>
+</ol>
+<hr />
+<h2>How It Fits Into an Application</h2>
+<p><strong>Context → your questions and candidate answers → normalized probabilities → your application's next step.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>What you can do with it</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Free-form questions &amp; candidates</strong></td>
+<td>Change decisions at request time without intent registration or retraining</td>
+<td>Shipped (<code>server.py</code>)</td>
+</tr>
+<tr>
+<td><strong>Multi-question shared context</strong></td>
+<td>Submit multiple questions in one request</td>
+<td>Shipped (<code>server.py</code>)</td>
+</tr>
+<tr>
+<td><strong>Choice &amp; Binary outputs</strong></td>
+<td>Compare 2–8 supplied options with stable candidate IDs</td>
+<td>Shipped (<code>server.py</code>)</td>
+</tr>
+<tr>
+<td><strong>English &amp; Chinese input</strong></td>
+<td>Monolingual and cross-language workflows (<code>en→en</code>, <code>en→zh</code>, <code>zh→en</code>, <code>zh→zh</code>)</td>
+<td>Shipped (<code>server.py</code>)</td>
+</tr>
+<tr>
+<td><strong>Local HTTP API &amp; JSON</strong></td>
+<td>Run locally without sending data to a hosted API</td>
+<td>Shipped (<code>server.py</code>)</td>
+</tr>
+<tr>
+<td><strong>Shared-prefix KV &amp; PriDe debiasing</strong></td>
+<td>Reuse context KV cache and reduce option-order bias</td>
+<td>Integrated in Web UI &amp; <code>/decide</code> API (<code>kv-debias+dyncal</code>)</td>
+</tr>
+<tr>
+<td><strong>Dynamic temperature &amp; adaptive thinking</strong></td>
+<td>Calibrated confidence and selective System 2 verification</td>
+<td>Integrated in Web UI &amp; <code>/decide</code> API (<code>adaptive-think+dyncal</code>)</td>
+</tr>
+</tbody>
+</table>
 <table>
 <thead>
 <tr>
 <th>Scenario</th>
 <th>Example question and supplied choices</th>
-<th>How an application could use the result</th>
+<th>Application integration</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Customer-support routing</td>
-<td>“Which queue should handle this message?” → billing / delivery / account access</td>
-<td>Suggest the appropriate support queue</td>
+<td>&quot;Which queue should handle this?&quot; → billing / delivery / account access</td>
+<td>Route ticket to the right queue</td>
 </tr>
 <tr>
 <td>Email triage</td>
-<td>“What does the sender need next?” → an answer / a scheduled meeting / acknowledgement</td>
-<td>Organize an inbox or propose a follow-up action</td>
+<td>&quot;What does the sender need next?&quot; → reply / schedule meeting / acknowledge</td>
+<td>Prioritize inbox and draft action</td>
 </tr>
 <tr>
-<td>Product-feedback analysis</td>
-<td>“What is this feedback mainly asking for?” → fix a defect / add a feature / clarify documentation</td>
-<td>Group feedback before a product review</td>
-</tr>
-<tr>
-<td>Meeting follow-up</td>
-<td>“Was the launch date agreed?” → agreed / still under discussion</td>
-<td>Populate a meeting-review checklist</td>
-</tr>
-<tr>
-<td>Delivery preferences</td>
-<td>“Where should this parcel be left?” → reception / doorstep / collection point</td>
-<td>Suggest an instruction for a delivery workflow</td>
-</tr>
-<tr>
-<td>Document review</td>
-<td>“Does the submission contain the requested budget?” → included / missing</td>
-<td>Assist a document-completeness check</td>
-</tr>
-<tr>
-<td>Reading practice</td>
-<td>“Which statement best summarizes the passage?” → three teacher-written summaries</td>
-<td>Compare selected answers in a learning tool</td>
-</tr>
-<tr>
-<td>Community moderation triage</td>
-<td>“Which review queue best fits this post?” → ordinary discussion / promotion / personal attack</td>
-<td>Prioritize moderator review</td>
-</tr>
-<tr>
-<td>Game dialogue</td>
-<td>“How should the character respond?” → cooperate / negotiate / refuse</td>
-<td>Select among game-authored dialogue branches</td>
+<td>Community moderation</td>
+<td>&quot;Which review queue fits this post?&quot; → normal / promotion / personal attack</td>
+<td>Triage moderator workload</td>
 </tr>
 <tr>
 <td>Agent tool routing</td>
-<td>“Which available tool fits this request?” → document search / calculator / calendar lookup</td>
-<td>Propose a tool choice to an agent controller</td>
+<td>&quot;Which available tool fits this request?&quot; → search / calculator / calendar</td>
+<td>Select tool in an agent loop</td>
 </tr>
 <tr>
-<td>Home-automation language input</td>
-<td>“Which lighting adjustment best fits the request?” → dim / brighten / switch off</td>
-<td>Propose an action for a separate device controller</td>
+<td>Document compliance</td>
+<td>&quot;Does the submission include the budget?&quot; → included / missing</td>
+<td>Flag incomplete submissions</td>
 </tr>
 <tr>
-<td>Incident triage</td>
-<td>“Which subsystem best matches these symptoms?” → network / storage / application</td>
-<td>Suggest the first troubleshooting queue</td>
-</tr>
-<tr>
-<td>Knowledge-base maintenance</td>
-<td>“Which article needs updating based on this announcement?” → installation / billing / troubleshooting</td>
-<td>Direct an editor to one of the supplied articles</td>
-</tr>
-<tr>
-<td>Workflow branch selection</td>
-<td>“What step follows under the policy supplied in this context?” → request details / continue review / close request</td>
-<td>Recommend a branch in an existing workflow</td>
+<td>Workflow branching</td>
+<td>&quot;What step follows under this policy?&quot; → request info / review / close</td>
+<td>Advance state-machine branch</td>
 </tr>
 </tbody>
 </table>
-<p>For example, one support message could be evaluated with three independent questions: <strong>which team should handle it</strong>, <strong>whether the customer requests a reply</strong>, and <strong>whether the order number is present</strong>. Each question gets its own supplied choices and probability distribution. The same interface can be reused for a completely different document and question set.</p>
-<p>In these examples, classification is a suggested decision, not proof of a fact or authorization to act. The surrounding application owns tool execution, permissions, and any review process. Scores should be validated on representative application data before using numeric thresholds for automation.</p>
-<h2>Why use this instead of asking an LLM for a written answer?</h2>
-<p><strong>The current Open JEV backend is itself an LLM.</strong> The benefit is a focused decision interface and execution path, compared with asking a general chat model to generate prose or a JSON answer. This is not a claim that LLMs cannot perform these tasks.</p>
-<table>
-<thead>
-<tr>
-<th>Practical benefit</th>
-<th>What Open JEV provides</th>
-<th>Important boundary</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Predictable output choices</td>
-<td>Successful responses select IDs only from the supplied candidates; the runtime constructs JSON</td>
-<td>A valid choice can still be semantically wrong</td>
-</tr>
-<tr>
-<td>Less answer-parsing work</td>
-<td>Applications consume IDs and numeric scores directly, without extracting an answer from prose</td>
-<td>Structured-output LLM interfaces can also reduce parsing work</td>
-</tr>
-<tr>
-<td>Scores for all candidates</td>
-<td>Scores are computed from model logits, rather than asking the model to write probability numbers in its response</td>
-<td>Logit-derived scores are not automatically calibrated or superior to other scoring methods</td>
-</tr>
-<tr>
-<td>No explanatory text to decode</td>
-<td>The current engine reads a label distribution after a forward pass instead of generating a long response</td>
-<td>This avoids that output-generation work, but does not establish an end-to-end speed advantage over an optimized LLM scorer</td>
-</tr>
-<tr>
-<td>Local control</td>
-<td>The documented local setup performs inference without sending context to a hosted model API</td>
-<td>Local LLM deployments offer this too; hardware, memory, and electricity still have costs</td>
-</tr>
-<tr>
-<td>Reusable workflow contract</td>
-<td>Different application questions use the same context/question/candidates interface</td>
-<td>This is an integration benefit, not a unique model invention</td>
-</tr>
-<tr>
-<td>Traceable experiments</td>
-<td>Responses identify the source model, converted artifact, and scoring protocol</td>
-<td>Reproducibility still depends on retaining inputs, versions, and the execution environment</td>
-</tr>
-</tbody>
-</table>
-<p>This interface is a good fit when the possible answers are known beforehand and software needs a selection or distribution. A general text-generation interface remains the better fit when you need an explanation, a draft, code, or an answer that cannot be enumerated in advance. The two can be combined: Open JEV proposes a branch, and a separate language-model call writes the response when needed.</p>
-<p>We do <strong>not</strong> currently claim higher accuracy than the same underlying LLM, universal latency or cost savings, calibrated certainty, freedom from semantic errors, or faster multi-question shared-state inference. The frozen measurements below describe the evidence available today.</p>
-<h2>Quick start — Apple Silicon</h2>
-<p>Tested locally on Apple M3, 16 GB unified memory, Python 3.14. Other platforms and dependency combinations have not been validated. The pinned source download is roughly 8 GB; the separate MLX 8-bit copy is roughly 4 GB, so allow additional disk space for both environments and caches.</p>
-<pre><code class="language-bash"># Run from the repository root. Download dependencies and weights once.
-python3 -m venv .venv-mlx
+<hr />
+<h2>Quick Start &amp; API</h2>
+<p>Tested locally on Apple M3, 16 GB unified memory, Python 3.14. The pinned source download (<code>Qwen/Qwen3-4B-Instruct-2507</code>, revision <code>cdbee75f17c01a7cc42f958dc650907174af0554</code>) is ~8 GB; the MLX 8-bit copy is ~4 GB.</p>
+<pre><code class="language-bash">python3 -m venv .venv-mlx
 .venv-mlx/bin/python -m pip install -r requirements-mlx.lock.txt
 .venv-mlx/bin/python scripts/fetch_instruction.py \
   --repo Qwen/Qwen3-4B-Instruct-2507 \
@@ -211,13 +403,12 @@ DECISION_ASSETS=data/instruction-4b-mlx8-assets.json \
 .venv-mlx/bin/python -m uvicorn decisionmaking.server:app \
   --host 127.0.0.1 --port 8766
 </code></pre>
-<p>Open <strong>http://127.0.0.1:8766/</strong>. Stop with Ctrl-C. Model downloads require internet; subsequent inference is local. Do not run several large model processes on a memory-constrained machine.</p>
-<p>The existing developer launcher <code>scripts/run_instruction_demo.sh</code> additionally checks the locally audited artifact. The explicit command above runs a newly converted model without claiming that conversion has reproduced the frozen evaluation. Matching evaluation panels appear only when corresponding local suites and identity-matched reports exist. The source-only release does not bundle those datasets or weights; historical results below remain available.</p>
-<h2>API</h2>
+<p>Open <strong>http://127.0.0.1:8766/</strong> or query the HTTP API (<code>/docs</code> schema, <code>/status</code> readiness). <code>mode</code> accepts <code>&quot;base&quot;</code> (default), <code>&quot;kv-debias+dyncal&quot;</code>, or <code>&quot;adaptive-think+dyncal&quot;</code>:</p>
 <pre><code class="language-bash">curl http://127.0.0.1:8766/decide \
   -H 'Content-Type: application/json' \
   -d '{
     &quot;state&quot;: &quot;The parcel will arrive on Thursday. Do not call the recipient.&quot;,
+    &quot;mode&quot;: &quot;kv-debias+dyncal&quot;,
     &quot;questions&quot;: [{
       &quot;id&quot;: &quot;arrival&quot;,
       &quot;type&quot;: &quot;choice&quot;,
@@ -229,94 +420,36 @@ DECISION_ASSETS=data/instruction-4b-mlx8-assets.json \
     }]
   }'
 </code></pre>
-<p>The response includes <code>choice</code>, <code>probabilities</code>, <code>elapsed_ms</code>, device, source revision, and converted artifact identity. Interactive schema: <code>/docs</code>; readiness: <code>/status</code>. Binary requests contain exactly two options and a <code>positive_id</code> matching one of their IDs. The web UI uses the first option as positive.</p>
-<p>Limits: 2–8 candidates/question, 4,096 full prompt tokens/question including the chat template, 16 questions in the UI, 100 in the API. Overlength inputs are rejected rather than silently truncated. The experimental Score schema is not quality-validated and is not exposed in the UI.</p>
-<p>Probabilities are normalized candidate-label scores, not established estimates of real-world correctness. A value near 100% is allowed; no artificial flattening is applied. Accuracy, calibration, and robustness remain separate evaluation questions.</p>
-<h2>Frozen quality baselines</h2>
-<p>Snapshot: <strong>2026-09-17</strong>, source revision <code>cdbee75f17c01a7cc42f958dc650907174af0554</code>. See <a href="release/benchmark-summary.json">machine-readable results</a> and <a href="release/FREEZE.html">freeze record</a>.</p>
-<table>
-<thead>
-<tr>
-<th>Local baseline</th>
-<th style="text-align:right">Fixed development challenge</th>
-<th style="text-align:right">Reading subset</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Qwen3-0.6B instruction, FP16</td>
-<td style="text-align:right">155/236 (65.7%)</td>
-<td style="text-align:right">74/128 (57.8%)</td>
-</tr>
-<tr>
-<td>Qwen3-4B-Instruct-2507, FP16</td>
-<td style="text-align:right">212/236 (89.8%)</td>
-<td style="text-align:right">125/128 (97.7%)</td>
-</tr>
-<tr>
-<td>Same 4B source, MLX 8-bit</td>
-<td style="text-align:right">212/236 (89.8%)</td>
-<td style="text-align:right">125/128 (97.7%)</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li>The development challenge covers email actions, lighting, speech acts, and rule application. It is development evidence, not an independent final test. Per-task/per-language screening is still not fully passed.</li>
-<li>The reading subset contains <strong>32 Belebele passage families × four language views</strong>, not 128 independent passages. It was not used for project training or tuning; overlap with foundation-model pretraining is unknown. This is not the full Belebele benchmark.</li>
-<li>Reading accuracy for the MLX model: English→English 30/32; English→Chinese 32/32; Chinese→English 31/32; Chinese→Chinese 32/32. Arrows indicate context language→question/answer language.</li>
-<li>The 24.2 percentage-point development gain from 0.6B to 4B compares different foundation models and is not an architecture ablation.</li>
-<li>All 364 top choices matched between the evaluated FP16 and MLX copies. Probabilities were <strong>not identical</strong>: maximum absolute candidate-probability differences were 0.1854 on development and 0.0633 on reading. This is not a lossless-quantization claim.</li>
-</ul>
-<h2>Observed local performance</h2>
-<p>Apple M3 / 16 GB. Eight fixed short HTTP requests; sequential observations, not a controlled hardware benchmark.</p>
+<p>Limits: 2–8 candidates/question, 4,096 prompt tokens/question, 16 questions in the UI, 100 in the API. Overlength inputs are rejected rather than silently truncated. (In <code>kv-debias+dyncal</code> and <code>adaptive-think+dyncal</code>, <code>log_probs</code>—and <code>raw_label_logits</code> for backwards compatibility—return pre-calibration fused log-probabilities rather than single-pass raw logits.)</p>
+<h3>Observed Local Performance (Apple M3, MLX 8-bit)</h3>
 <p><img src="docs/images/performance-en.png" alt="Open JEV local latency chart: median request latency and first requests in separate runs" /></p>
-<p>Chart generated from the frozen aggregate measurements. Each panel starts at zero and uses its own millisecond scale; the first-request bars represent different run conditions.</p>
-<table>
-<thead>
-<tr>
-<th>Measurement</th>
-<th style="text-align:right">Earlier FP16 runtime</th>
-<th style="text-align:right">MLX 8-bit runtime</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Median of eight requests</td>
-<td style="text-align:right">558 ms</td>
-<td style="text-align:right">533 ms</td>
-</tr>
-<tr>
-<td>First request in that run</td>
-<td style="text-align:right">8,007 ms</td>
-<td style="text-align:right">555 ms</td>
-</tr>
-<tr>
-<td>First request after 84 seconds idle</td>
-<td style="text-align:right">Not matched</td>
-<td style="text-align:right">657 ms</td>
-</tr>
-<tr>
-<td>Reported allocator peak across evaluation</td>
-<td style="text-align:right">8.35 GB, MPS</td>
-<td style="text-align:right">4.60 GB, MLX</td>
-</tr>
-</tbody>
-</table>
-<p>The observed median latency reduction is about <strong>4.6%</strong>, not a general 10× or 20× speedup. Earlier slow first requests reached 13.5 seconds in a separate run. There is no answer cache or continuous background warmup. Framework memory counters differ, so the peak figures are not a controlled whole-process memory comparison. Long contexts, more questions, cold startup, and other system load can be slower. See <a href="PERFORMANCE.html">performance investigation</a> for details (Chinese).</p>
-<p><strong>No matched performance comparison against Jev, GLiClass, GLiNER2, or CAPPr has been completed.</strong> Their published measurements are not interchangeable with ours.</p>
-<h2>What comes next</h2>
+<p>Frozen 2026-09-17 snapshot (<a href="release/benchmark-summary.json"><code>release/benchmark-summary.json</code></a>, <a href="PERFORMANCE.html"><code>PERFORMANCE.md</code></a>): MLX 8-bit achieves <code>533 ms</code> median latency across 8 sequential HTTP requests (<code>555 ms</code> first request, <code>4.60 GB</code> allocator peak). Across <code>364</code> baseline items spanning <code>91</code> distinct families (<code>same_top1_on_364_cases: true</code>; <code>236</code> dev items = <code>59</code> families $\times$ 4 views at <code>89.8%</code>, <code>128</code> Belebele items = <code>32</code> families $\times$ 4 views at <code>97.7%</code>), top-1 choices match FP16 identically, <strong>though probability distributions are not bit-identical (max absolute candidate-probability difference <code>0.1854</code> on dev, <code>0.0633</code> on Belebele)</strong>.</p>
+<h3>Reproducibility</h3>
+<pre><code class="language-bash"># 1. Local unit tests (52 passing without GPU;
+#    36 historical tests recorded in release/VALIDATION.json)
+pytest -q tests/test_modes_api.py tests/test_prefix_kv.py tests/test_debias.py \
+  tests/test_calibrator.py tests/test_adaptive_think.py tests/test_competitors.py \
+  tests/test_eval_harness.py
+
+# 2. Generate self-contained Colab T4 evaluation bundles
+python eval/colab_bundle.py bundle --mode step3 --out /tmp/openjev_step3.py
+python eval/colab_bundle.py bundle --mode competitors --out /tmp/openjev_competitors.py
+</code></pre>
+<p>Frozen evaluation artifacts: <a href="reports/step1-baseline-comparison.json"><code>reports/step1-baseline-comparison.json</code></a>, <a href="reports/step2-ablation-comparison.json"><code>reports/step2-ablation-comparison.json</code></a>, <a href="reports/step3-full-competitor-comparison.json"><code>reports/step3-full-competitor-comparison.json</code></a>, <a href="reports/step3-full-competitor-comparison.html"><code>reports/step3-full-competitor-comparison.md</code></a>.</p>
+<hr />
+<h2>Limitations &amp; Engineering Scope</h2>
 <ol>
-<li>Independent, source-family-separated bilingual evaluation and fair open-source baselines.</li>
-<li>Shared-prefix KV reuse and bounded question batching without changing candidate semantics.</li>
-<li>Train a general decision model only if controlled experiments establish a useful quality/efficiency tradeoff. User-reported failures are regression cases, not a question-specific training curriculum.</li>
+<li><strong>4,096-token prompt cap (<code>772</code> vs. <code>778</code> denominator):</strong> Open JEV enforces <code>MAX_INPUT_TOKENS = 4096</code> and skips <code>6</code> long <code>s1mb/contract_nli</code> items (<code>n=772</code>), whereas encoder/reranker baselines truncate or chunk to evaluate all <code>778</code> items.</li>
+<li><strong>Evaluation protocol boundary:</strong> Dynamic calibrators were fitted via 5-fold <code>GroupKFold</code> OOF (<code>n_groups = 451</code>) on the 772-item suite, while adaptive-thinking gating thresholds (<code>0.35 / 0.08</code>) are fixed constants chosen on the same suite (no independent held-out test set or family-level bootstrap CIs yet); no commercial API or TypeSafe Jev run was conducted, and <strong>no competitor superiority is claimed</strong>.</li>
+<li><strong>Adaptive thinking latency &amp; flip-rate cost (<code>11.1% → 18.2%</code>):</strong> System 2 runs greedy thinking on a single option order, raising single-query <code>p50</code> to <code>538 ms</code> and increasing order-flip sensitivity on borderline items; fusing System 2 logits across 2 cyclic passes is a direct next step.</li>
+<li><strong>Online preset &amp; FP16→MLX boundary:</strong> <code>decisionmaking/modes.py</code> ships full-fit 6-feature dynamic calibration weights and PriDe position priors from Colab T4 FP16 (covering $M \in {2,3,4,5,6,8,9,10}$; <code>M=7</code> uses the 2-pass cyclic fallback; Table 1 ECE <code>0.034 / 0.042</code> is 5-fold OOF). Calibration quality (ECE / selective accuracy) on MLX 8-bit has not been separately verified; refit via <code>DECISION_CALIBRATOR</code> on target backend data for production use.</li>
+<li><strong>Local Apple M3 multi-mode latency:</strong> Observed Apple M3 MLX 8-bit results cover <code>base</code> mode latency (<code>533 ms</code>) and top-1 agreement only; local Apple M3 latency and calibration quality for <code>kv-debias+dyncal</code> and <code>adaptive-think+dyncal</code> have not yet been benchmarked (incremental KV cache is enabled in MLX adaptive decoding).</li>
 </ol>
-<p>The shared-state architecture and earlier training scripts remain research history, not the deployed 4B model. See <a href="ROADMAP_AND_POSITIONING.html">roadmap</a> (Chinese). Related work: <a href="https://github.com/kddubey/cappr">CAPPr</a>, <a href="https://github.com/eth-sri/lmql">LMQL</a>, <a href="https://github.com/Knowledgator/GLiClass">GLiClass</a>, <a href="https://github.com/fastino-ai/GLiNER2">GLiNER2</a>, and <a href="https://github.com/typesafe-ai/system-one-adapter-python">TypeSafe's LLM adapter</a>. Candidate scoring, natural-language labels, and caching are not claimed as inventions of this project.</p>
-<h2>Source release and licensing</h2>
-<p>Project code: Apache-2.0, see <a href="LICENSE">LICENSE</a>. Third-party models and datasets retain their own licenses; this license does not grant rights to TypeSafe/Jev branding.</p>
+<hr />
+<h2>Licensing &amp; References</h2>
 <ul>
-<li>Current foundation model: <a href="https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507">Qwen3-4B-Instruct-2507</a>, Apache-2.0 according to its model assets; downloaded separately.</li>
-<li>Reading evaluation: <a href="https://huggingface.co/datasets/facebook/belebele">Belebele</a>, CC-BY-SA-4.0; source data and derived test text are not bundled in this release.</li>
-<li>Historical research also uses Qwen3-Embedding, MASSIVE, and XNLI. Historical data and trained checkpoints are excluded from the publication bundle pending a separate redistribution review.</li>
+<li><strong>Project Code:</strong> <a href="LICENSE">Apache-2.0</a>. Does not grant rights to TypeSafe/Jev branding.</li>
+<li><strong>Foundation Model:</strong> <a href="https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507">Qwen3-4B-Instruct-2507</a> (<code>cdbee75f17c01a7cc42f958dc650907174af0554</code>), Apache-2.0.</li>
+<li><strong>Datasets &amp; Related Work:</strong> <a href="https://huggingface.co/datasets/facebook/belebele">Belebele</a> (<code>CC-BY-SA-4.0</code>), <a href="https://huggingface.co/datasets/choyiny/decidebench">DecideBench</a> (<code>CC-BY-4.0</code>, credit to DecideBench authors), <a href="https://huggingface.co/datasets/hotchpotch/S1MB-english-v1">S1MB</a> (<code>other</code>, see upstream dataset card), <a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">TypeSafe Jev</a>, PriDe (Zheng et al., ICLR 2024), <a href="https://github.com/kddubey/cappr">CAPPr</a>, <a href="https://github.com/eth-sri/lmql">LMQL</a>, <a href="https://github.com/Knowledgator/GLiClass">GLiClass</a>, <a href="https://github.com/fastino-ai/GLiNER2">GLiNER2</a>, <a href="https://huggingface.co/convaiinnovations/laya-typed-decisions">Laya</a>, <a href="https://huggingface.co/BAAI/bge-reranker-v2-m3">BGE-Reranker-v2-m3</a>, and <a href="https://huggingface.co/jaredpalmer/kev-4b">Kev</a>.</li>
 </ul>
-<p>The release bundle excludes local environments, credentials, downloaded weights, raw/derived datasets, private paths, user request logs, and pre-branding snapshots. It includes aggregate results and checksums, not all materials required to independently reproduce the evaluation; full evaluation reproduction is a remaining release milestone. See <a href="release/PUBLISHING.html">publication checklist</a>.</p>
 </body></html>

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-label="Same-Suite Evaluation: Open JEV (4B) vs. 0.4B–2B Baselines (Colab T4)">
+  <title>Same-Suite Evaluation: Open JEV (4B) vs. 0.4B–2B Baselines (Colab T4)</title>
+  <defs>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; }
+      .num { font-variant-numeric: tabular-nums; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="958" height="418" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="26.0" y="34.0" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start">Same-Suite Evaluation: Open JEV (4B) vs. 0.4B–2B Baselines (Colab T4)</text>
+  <text x="26.0" y="54.0" font-size="11.5" font-weight="400" fill="#475569" text-anchor="start">Exploratory same-suite run (n=772–778): higher accuracy &amp; lower ECE at higher latency/VRAM; no general superiority claimed</text>
+  <rect x="24" y="68" width="526" height="334" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="566" y="68" width="370" height="334" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="40.0" y="92.0" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">Accuracy Across Benchmarks (%)</text>
+  <rect x="40" y="104" width="10" height="10" rx="2" fill="#15803d" stroke="#15803d" stroke-width="0.8"/>
+  <text x="55.0" y="113.0" font-size="10.2" font-weight="600" fill="#334155" text-anchor="start">Open JEV (Adaptive+DynCal)</text>
+  <rect x="230" y="104" width="10" height="10" rx="2" fill="#10b981" stroke="#10b981" stroke-width="0.8"/>
+  <text x="245.0" y="113.0" font-size="10.2" font-weight="600" fill="#334155" text-anchor="start">Open JEV (KV+Debias+DynCal)</text>
+  <rect x="420" y="104" width="10" height="10" rx="2" fill="#64748b" stroke="#64748b" stroke-width="0.8"/>
+  <text x="435.0" y="113.0" font-size="10.2" font-weight="600" fill="#334155" text-anchor="start">laya-421m</text>
+  <rect x="40" y="122" width="10" height="10" rx="2" fill="#94a3b8" stroke="#94a3b8" stroke-width="0.8"/>
+  <text x="55.0" y="131.0" font-size="10.2" font-weight="600" fill="#334155" text-anchor="start">gliclass-multilang</text>
+  <rect x="230" y="122" width="10" height="10" rx="2" fill="#cbd5e1" stroke="#94a3b8" stroke-width="0.8"/>
+  <text x="245.0" y="131.0" font-size="10.2" font-weight="600" fill="#334155" text-anchor="start">bge-reranker-v2-m3</text>
+  <line x1="62" y1="362.0" x2="534" y2="362.0" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="56.0" y="365.5" font-size="9.5" font-weight="400" fill="#64748b" text-anchor="end" class="num">0%</text>
+  <line x1="62" y1="309.5" x2="534" y2="309.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="56.0" y="313.0" font-size="9.5" font-weight="400" fill="#64748b" text-anchor="end" class="num">25%</text>
+  <line x1="62" y1="257.0" x2="534" y2="257.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="56.0" y="260.5" font-size="9.5" font-weight="400" fill="#64748b" text-anchor="end" class="num">50%</text>
+  <line x1="62" y1="204.5" x2="534" y2="204.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="56.0" y="208.0" font-size="9.5" font-weight="400" fill="#64748b" text-anchor="end" class="num">75%</text>
+  <line x1="62" y1="152.0" x2="534" y2="152.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="56.0" y="155.5" font-size="9.5" font-weight="400" fill="#64748b" text-anchor="end" class="num">100%</text>
+  <rect x="73.5" y="208.9" width="17" height="153.1" rx="2.5" fill="#15803d" stroke="#15803d" stroke-width="0.6"/>
+  <text x="82.0" y="203.9" font-size="8.6" font-weight="700" fill="#15803d" text-anchor="middle" class="num">72.9</text>
+  <rect x="93.5" y="212.9" width="17" height="149.1" rx="2.5" fill="#10b981" stroke="#10b981" stroke-width="0.6"/>
+  <line x1="102.0" y1="211.9" x2="102.0" y2="201.9" stroke="#94a3b8" stroke-width="0.8"/>
+  <text x="102.0" y="197.9" font-size="8.6" font-weight="700" fill="#047857" text-anchor="middle" class="num">71.0</text>
+  <rect x="113.5" y="265.9" width="17" height="96.1" rx="2.5" fill="#64748b" stroke="#64748b" stroke-width="0.6"/>
+  <text x="122.0" y="260.9" font-size="8.6" font-weight="500" fill="#475569" text-anchor="middle" class="num">45.8</text>
+  <rect x="133.5" y="284.3" width="17" height="77.7" rx="2.5" fill="#94a3b8" stroke="#94a3b8" stroke-width="0.6"/>
+  <line x1="142.0" y1="283.3" x2="142.0" y2="273.3" stroke="#94a3b8" stroke-width="0.8"/>
+  <text x="142.0" y="269.3" font-size="8.6" font-weight="500" fill="#475569" text-anchor="middle" class="num">37.0</text>
+  <rect x="153.5" y="289.4" width="17" height="72.6" rx="2.5" fill="#cbd5e1" stroke="#94a3b8" stroke-width="0.6"/>
+  <text x="162.0" y="284.4" font-size="8.6" font-weight="500" fill="#475569" text-anchor="middle" class="num">34.6</text>
+  <text x="122.0" y="379.0" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">Overall</text>
+  <rect x="189.5" y="228.5" width="17" height="133.5" rx="2.5" fill="#15803d" stroke="#15803d" stroke-width="0.6"/>
+  <text x="198.0" y="223.5" font-size="8.6" font-weight="700" fill="#15803d" text-anchor="middle" class="num">63.6</text>
+  <rect x="209.5" y="235.1" width="17" height="126.9" rx="2.5" fill="#10b981" stroke="#10b981" stroke-width="0.6"/>
+  <line x1="218.0" y1="234.1" x2="218.0" y2="224.1" stroke="#94a3b8" stroke-width="0.8"/>
+  <text x="218.0" y="220.1" font-size="8.6" font-weight="700" fill="#047857" text-anchor="middle" class="num">60.4</text>
+  <rect x="229.5" y="269.1" width="17" height="92.9" rx="2.5" fill="#64748b" stroke="#64748b" stroke-width="0.6"/>
+  <text x="238.0" y="264.1" font-size="8.6" font-weight="500" fill="#475569" text-anchor="middle" class="num">44.2</text>
+  <rect x="249.5" y="291.5" width="17" height="70.5" rx="2.5" fill="#94a3b8" stroke="#94a3b8" stroke-width="0.6"/>
+  <line x1="258.0" y1="290.5" x2="258.0" y2="280.5" stroke="#94a3b8" stroke-width="0.8"/>
+  <text x="258.0" y="276.5" font-size="8.6" font-weight="500" fill="#475569" text-anchor="middle" class="num">33.6</text>
+  <rect x="269.5" y="299.0" width="17" height="63.0" rx="2.5" fill="#cbd5e1" stroke="#94a3b8" stroke-width="0.6"/>
+  <text x="278.0" y="294.0" font-size="8.6" font-weight="500" fill="#475569" text-anchor="middle" class="num">30.0</text>
+  <text x="238.0" y="379.0" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">DecideBench</text>
+  <rect x="305.5" y="199.6" width="17" height="162.4" rx="2.5" fill="#15803d" stroke="#15803d" stroke-width="0.6"/>
+  <text x="314.0" y="194.6" font-size="8.6" font-weight="700" fill="#15803d" text-anchor="middle" class="num">77.3</text>
+  <rect x="325.5" y="198.5" width="17" height="163.5" rx="2.5" fill="#10b981" stroke="#10b981" stroke-width="0.6"/>
+  <line x1="334.0" y1="197.5" x2="334.0" y2="187.5" stroke="#94a3b8" stroke-width="0.8"/>
+  <text x="334.0" y="183.5" font-size="8.6" font-weight="700" fill="#047857" text-anchor="middle" class="num">77.8</text>
+  <rect x="345.5" y="237.1" width="17" height="124.9" rx="2.5" fill="#64748b" stroke="#64748b" stroke-width="0.6"/>
+  <text x="354.0" y="232.1" font-size="8.6" font-weight="500" fill="#475569" text-anchor="middle" class="num">59.5</text>
+  <rect x="365.5" y="264.4" width="17" height="97.7" rx="2.5" fill="#94a3b8" stroke="#94a3b8" stroke-width="0.6"/>
+  <line x1="374.0" y1="263.4" x2="374.0" y2="253.4" stroke="#94a3b8" stroke-width="0.8"/>
+  <text x="374.0" y="249.4" font-size="8.6" font-weight="500" fill="#475569" text-anchor="middle" class="num">46.5</text>
+  <rect x="385.5" y="268.6" width="17" height="93.5" rx="2.5" fill="#cbd5e1" stroke="#94a3b8" stroke-width="0.6"/>
+  <text x="394.0" y="263.6" font-size="8.6" font-weight="500" fill="#475569" text-anchor="middle" class="num">44.5</text>
+  <text x="354.0" y="379.0" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">S1MB</text>
+  <rect x="421.5" y="153.6" width="17" height="208.4" rx="2.5" fill="#15803d" stroke="#15803d" stroke-width="0.6"/>
+  <text x="430.0" y="148.6" font-size="8.6" font-weight="700" fill="#15803d" text-anchor="middle" class="num">99.2</text>
+  <rect x="441.5" y="156.9" width="17" height="205.1" rx="2.5" fill="#10b981" stroke="#10b981" stroke-width="0.6"/>
+  <line x1="450.0" y1="155.9" x2="450.0" y2="145.9" stroke="#94a3b8" stroke-width="0.8"/>
+  <text x="450.0" y="141.9" font-size="8.6" font-weight="700" fill="#047857" text-anchor="middle" class="num">97.7</text>
+  <rect x="461.5" y="299.7" width="17" height="62.3" rx="2.5" fill="#64748b" stroke="#64748b" stroke-width="0.6"/>
+  <text x="470.0" y="294.7" font-size="8.6" font-weight="500" fill="#475569" text-anchor="middle" class="num">29.7</text>
+  <rect x="481.5" y="289.8" width="17" height="72.2" rx="2.5" fill="#94a3b8" stroke="#94a3b8" stroke-width="0.6"/>
+  <line x1="490.0" y1="288.8" x2="490.0" y2="278.8" stroke="#94a3b8" stroke-width="0.8"/>
+  <text x="490.0" y="274.8" font-size="8.6" font-weight="500" fill="#475569" text-anchor="middle" class="num">34.4</text>
+  <rect x="501.5" y="288.2" width="17" height="73.8" rx="2.5" fill="#cbd5e1" stroke="#94a3b8" stroke-width="0.6"/>
+  <text x="510.0" y="283.2" font-size="8.6" font-weight="500" fill="#475569" text-anchor="middle" class="num">35.2</text>
+  <text x="470.0" y="379.0" font-size="10.5" font-weight="600" fill="#334155" text-anchor="middle">Belebele</text>
+  <text x="582.0" y="92.0" font-size="13" font-weight="700" fill="#0f172a" text-anchor="start">Accuracy vs. Calibration Error ECE</text>
+  <line x1="606" y1="329.2" x2="916" y2="329.2" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="600.0" y="332.7" font-size="9.2" font-weight="400" fill="#64748b" text-anchor="end" class="num">30%</text>
+  <line x1="606" y1="272.7" x2="916" y2="272.7" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="600.0" y="276.2" font-size="9.2" font-weight="400" fill="#64748b" text-anchor="end" class="num">45%</text>
+  <line x1="606" y1="216.2" x2="916" y2="216.2" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="600.0" y="219.7" font-size="9.2" font-weight="400" fill="#64748b" text-anchor="end" class="num">60%</text>
+  <line x1="606" y1="159.7" x2="916" y2="159.7" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="600.0" y="163.2" font-size="9.2" font-weight="400" fill="#64748b" text-anchor="end" class="num">75%</text>
+  <line x1="606.0" y1="122" x2="606.0" y2="348" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="606.0" y="362.0" font-size="9.2" font-weight="400" fill="#64748b" text-anchor="middle" class="num">0.00</text>
+  <line x1="702.9" y1="122" x2="702.9" y2="348" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="702.9" y="362.0" font-size="9.2" font-weight="400" fill="#64748b" text-anchor="middle" class="num">0.05</text>
+  <line x1="799.8" y1="122" x2="799.8" y2="348" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="799.8" y="362.0" font-size="9.2" font-weight="400" fill="#64748b" text-anchor="middle" class="num">0.10</text>
+  <line x1="896.6" y1="122" x2="896.6" y2="348" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="896.6" y="362.0" font-size="9.2" font-weight="400" fill="#64748b" text-anchor="middle" class="num">0.15</text>
+  <line x1="606" y1="348" x2="916" y2="348" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="606" y1="122" x2="606" y2="348" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="761.0" y="376.0" font-size="10" font-weight="600" fill="#475569" text-anchor="middle">Calibration Error ECE (Lower → Left)</text>
+  <text x="761.0" y="391.0" font-size="8.4" font-weight="400" fill="#64748b" text-anchor="middle">* gliclass-multilang ECE omitted (top-1-only single-label run)</text>
+  <circle cx="687.8" cy="167.5" r="10" fill="#16a34a" fill-opacity="0.18"/>
+  <circle cx="687.8" cy="167.5" r="6.5" fill="#15803d" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="699.8" y="157.5" font-size="9.6" font-weight="700" fill="#15803d" text-anchor="start">Open JEV (Adaptive+DynCal)</text>
+  <text x="699.8" y="168.5" font-size="8.6" font-weight="500" fill="#475569" text-anchor="start" class="num">(0.042, 72.9%)</text>
+  <circle cx="672.6" cy="174.8" r="5.5" fill="#10b981" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="684.6" y="190.8" font-size="9.6" font-weight="700" fill="#047857" text-anchor="start">Open JEV (KV+Debias+DynCal)</text>
+  <text x="684.6" y="201.8" font-size="8.6" font-weight="500" fill="#475569" text-anchor="start" class="num">(0.034, 71.0%)</text>
+  <circle cx="733.2" cy="269.8" r="4.8" fill="#64748b" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="743.2" y="263.8" font-size="9.2" font-weight="600" fill="#475569" text-anchor="start">laya-421m</text>
+  <text x="743.2" y="274.8" font-size="8.6" font-weight="500" fill="#475569" text-anchor="start" class="num">(0.066, 45.8%)</text>
+  <circle cx="850.9" cy="311.9" r="4.8" fill="#cbd5e1" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="840.9" y="301.9" font-size="9.2" font-weight="600" fill="#475569" text-anchor="end">bge-reranker-v2-m3</text>
+  <text x="840.9" y="312.9" font-size="8.6" font-weight="500" fill="#475569" text-anchor="end" class="num">(0.126, 34.6%)</text>
+</svg>
